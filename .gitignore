@@ -1,0 +1,63 @@
+# Python
+
+**pycache**/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+
+.venv/
+venv/
+env/
+ENV/
+
+# Environment Variables
+
+.env
+.env.*
+
+# Django
+
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+*.log
+
+# Testing & Coverage
+
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# Type Checkers & Linters
+
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+
+.ipynb_checkpoints/
+
+# IDEs
+
+.idea/
+.vscode/
+
+# OS Files
+
+.DS_Store
+Thumbs.db
+
+# Build & Distribution
+
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Python Version Managers
+
+.python-version
