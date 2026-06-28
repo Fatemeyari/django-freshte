@@ -42,6 +42,7 @@ class CustomUserManager(BaseUserManager):
 class UserType(models.TextChoices):
     normal="Normal" , _("normal")
     leader="Leader" , _("leader")
+    superuser="superuser" , _("superuser")
 
 class UserModel(AbstractBaseUser , PermissionsMixin):
     """
