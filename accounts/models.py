@@ -79,10 +79,29 @@ class UserModel(AbstractBaseUser , PermissionsMixin):
         return self.phone_number
 
 
+class ProfileModel(models.Model):
+    """
+    Profile Model Stores additional info for each user.
+
+    Linked to UserModel via OneToOne relationship.
+    """
+    user=models.OneToOneField('UserModel' , on_delete=models.CASCADE , related_name="user_profile")
+    city=models.CharField(max_length=255 , null=True , blank=True)
+    province=models.CharField(max_length=255 , null=True , blank=True)
+    address=models.TextField(blank=True , null=True)
+    postal_code=models.CharField(max_length=10 , blank=True, null=True)
+    created_at=models.DateTimeField(auto_now_add=True)
+    updated_at=models.DateTimeField(auto_now=True)
 
 
+    class Meta:
+        ordering= ["-created_at"]
+
+        verbose_name="Profile"
+        verbose_name_plural="Profiles"
 
 
-
+    def __str__(self):
+        return f"{self.id} - {self.user.phone_number}"
 
 
