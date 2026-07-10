@@ -44,14 +44,6 @@ class UserType(models.TextChoices):
     leader="Leader" , _("leader")
     superuser="superuser" , _("superuser")
 
-class CityChoice(models.TextChoices):
-    tehran="tehran" , _("tehran")
-    ghom="ghom" , _("ghom")
-
-class ContactChoice(models.TextChoices):
-    telegram="telegram" , _("telegram")
-    instagram="instagram" , _("instagram")
-    
 
 class UserModel(AbstractBaseUser , PermissionsMixin):
     """
@@ -70,7 +62,7 @@ class UserModel(AbstractBaseUser , PermissionsMixin):
     telegram_id=models.CharField(max_length=255 , null=True , blank=True , unique=True)
     field_of_study=models.CharField(max_length=255)
     type=models.CharField(choices=UserType.choices , default=UserType.normal.value)
-    contact_source=models.CharField(choices=ContactChoice.choices , default=ContactChoice.telegram.value)
+    contact_source=models.CharField(max_length=255)
     created_at=models.DateTimeField(auto_now_add=True)
     updated_at=models.DateTimeField(auto_now=True)
 
@@ -96,7 +88,7 @@ class ProfileModel(models.Model):
     Linked to UserModel via OneToOne relationship.
     """
     user=models.OneToOneField('UserModel' , on_delete=models.CASCADE , related_name="user_profile")
-    city=models.CharField(choices=CityChoice.choices , default=CityChoice.tehran.value)
+    city=models.CharField(max_length=255 ,blank=True , null=True )
     province=models.CharField(max_length=255 , null=True , blank=True)
     address=models.TextField(blank=True , null=True)
     postal_code=models.CharField(max_length=10 , blank=True, null=True)
