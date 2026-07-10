@@ -35,6 +35,21 @@ class UserModelAdmin(UserAdmin):
         },
         ),
         (
+            "Personal Information",
+            {
+                "fields": (
+                    "first_name",
+                    "last_name",
+                    "email",
+                    "national_code",
+                    "educational_degree",
+                    "field_of_study",
+                    "telegram_id",
+                    "contact_source",
+                ),
+            },
+        ),
+        (
             "Permissions",
             {
                 "fields": (
