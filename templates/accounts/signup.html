@@ -1,0 +1,419 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ثبت نام | کودکان فرشته‌اند</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Toastify -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+    <!-- Custom CSS -->
+    <link
+        rel="stylesheet"
+        href="{% static 'css/accounts/signup.css' %}">
+
+</head>
+
+<body>
+
+<section class="register-page">
+
+    <!-- بک گراند -->
+    <div class="bg-left"></div>
+    <div class="bg-right"></div>
+
+    <div class="register-card">
+
+        <!-- Header -->
+        <div class="register-header">
+
+            <div class="title-row">
+
+                <i class="fa-regular fa-heart wing"></i>
+
+                <h1>کودکان فرشته‌اند</h1>
+
+                <i class="fa-regular fa-heart wing"></i>
+
+            </div>
+
+            <h2>فرم عضویت در سامانه خیریه</h2>
+
+            <p>
+                لطفاً اطلاعات خود را با دقت وارد کنید تا فرآیند ثبت نام شما تکمیل شود.
+            </p>
+
+        </div>
+
+        <!-- Notice -->
+        <div class="notice-box">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <span>
+                فیلدهای دارای
+                <strong>*</strong>
+                الزامی هستند.
+            </span>
+
+        </div>
+
+        <!-- Form -->
+        <form method="post" novalidate autocomplete="on">
+
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <!-- نام -->
+                <div class="input-box">
+
+                    <label for="first_name">
+
+                        نام
+
+                        <span>*</span>
+
+                    </label>
+
+                    <div class="input-field">
+
+                        <i class="fa-solid fa-user"></i>
+                                                <input
+                            type="text"
+                            id="first_name"
+                            name="first_name"
+                            value="{{ form.first_name.value|default:'' }}"
+                            placeholder="نام خود را وارد کنید"
+                            autocomplete="given-name"
+                            maxlength="255"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <!-- نام خانوادگی -->
+                <div class="input-box">
+
+                    <label for="last_name">
+
+                        نام خانوادگی
+
+                        <span>*</span>
+
+                    </label>
+
+                    <div class="input-field">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <input
+                            type="text"
+                            id="last_name"
+                            name="last_name"
+                            value="{{ form.last_name.value|default:'' }}"
+                            placeholder="نام خانوادگی"
+                            autocomplete="family-name"
+                            maxlength="255"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <!-- شماره تلفن -->
+                <div class="input-box">
+
+                    <label for="phone_number">
+
+                        شماره تلفن
+
+                        <span>*</span>
+
+                    </label>
+
+                    <div class="input-field">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        <input
+                            type="tel"
+                            id="phone_number"
+                            name="phone_number"
+                            value="{{ form.phone_number.value|default:'' }}"
+                            placeholder="09123456789"
+                            autocomplete="tel"
+                            inputmode="numeric"
+                            maxlength="11"
+                            dir="ltr"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <!-- ایمیل -->
+                <div class="input-box">
+
+                    <label for="email">
+
+                        ایمیل
+
+                        <small>اختیاری</small>
+
+                    </label>
+
+                    <div class="input-field">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="{{ form.email.value|default:'' }}"
+                            placeholder="example@gmail.com"
+                            autocomplete="email">
+
+                    </div>
+
+                </div>
+
+                <!-- کد ملی -->
+                <div class="input-box">
+
+                    <label for="national_code">
+
+                        کد ملی
+
+                        <small>اختیاری</small>
+
+                    </label>
+
+                    <div class="input-field">
+
+                        <i class="fa-solid fa-id-card"></i>
+
+                        <input
+                            type="text"
+                            id="national_code"
+                            name="national_code"
+                            value="{{ form.national_code.value|default:'' }}"
+                            placeholder="کد ملی"
+                            inputmode="numeric"
+                            maxlength="10"
+                            dir="ltr">
+
+                    </div>
+
+                </div>
+                <!-- مدرک تحصیلی -->
+                <div class="input-box">
+
+                    <label for="educational_degree">
+                        مدرک تحصیلی
+                        <span>*</span>
+                    </label>
+
+                    <div class="input-field">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                        <input
+                            type="text"
+                            id="educational_degree"
+                            name="educational_degree"
+                            value="{{ form.educational_degree.value|default:'' }}"
+                            placeholder="مثلاً کارشناسی"
+                            maxlength="255"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <!-- رشته تحصیلی -->
+                <div class="input-box">
+
+                    <label for="field_of_study">
+                        رشته تحصیلی
+                        <span>*</span>
+                    </label>
+
+                    <div class="input-field">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                        <input
+                            type="text"
+                            id="field_of_study"
+                            name="field_of_study"
+                            value="{{ form.field_of_study.value|default:'' }}"
+                            placeholder="مثلاً مهندسی کامپیوتر"
+                            maxlength="255"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <!-- آیدی تلگرام -->
+                <div class="input-box">
+
+                    <label for="telegram_id">
+
+                        آیدی تلگرام
+
+                        <small>اختیاری</small>
+
+                    </label>
+
+                    <div class="input-field">
+
+                        <i class="fa-brands fa-telegram"></i>
+
+                        <input
+                            type="text"
+                            id="telegram_id"
+                            name="telegram_id"
+                            value="{{ form.telegram_id.value|default:'' }}"
+                            placeholder="@username"
+                            maxlength="255"
+                            dir="ltr">
+
+                    </div>
+
+                </div>
+
+               <!-- نحوه آشنایی -->
+                <div class="input-box">
+
+                    <label for="contact_source">
+                        نحوه آشنایی
+                        <span>*</span>
+                    </label>
+
+                    <div class="input-field">
+
+                        <i class="fa-solid fa-share-nodes"></i>
+
+                        <input
+                            type="text"
+                            id="contact_source"
+                            name="contact_source"
+                            value="{{ form.contact_source.value|default:'' }}"
+                            placeholder="مثلاً تلگرام، اینستاگرام، معرفی دوستان و..."
+                            maxlength="255"
+                            required>
+
+                    </div>
+
+                </div>
+                <!-- رمز عبور -->
+                <div class="input-box">
+
+                    <label for="password">
+
+                        رمز عبور
+                        <span>*</span>
+
+                    </label>
+
+                    <div class="input-field">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="رمز عبور"
+                            autocomplete="new-password"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <!-- تکرار رمز عبور -->
+                <div class="input-box">
+
+                    <label for="confirm_password">
+
+                        تکرار رمز عبور
+                        <span>*</span>
+
+                    </label>
+
+                    <div class="input-field">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="تکرار رمز عبور"
+                            autocomplete="new-password"
+                            required>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <button
+                type="submit"
+                class="register-btn"
+                id="submit-btn">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                <span>ثبت نام</span>
+
+            </button>
+
+        </form>
+
+        <div class="login-link">
+
+            قبلاً عضو شده‌اید؟
+
+            <a href="#">
+                ورود به حساب کاربری
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% include 'messages.html' %}
+
+</body>
+
+</html>
