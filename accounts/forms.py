@@ -1,15 +1,16 @@
 from django import forms
+from django.contrib.auth.forms import AuthenticationForm
 
 from .models import UserModel
 
 class SignUpForm(forms.ModelForm):
     password=forms.CharField(label="رمز عبور",widget=forms.PasswordInput(
-        attrs={"class":"form-control",
-               "placeholder":"رمز عبور"}
+        attrs={"placeholder":"رمز عبور",
+               "inputmode": "numeric"}
     ))
     confirm_password=forms.CharField(label="تکرار رمز عبور",widget=forms.PasswordInput(
-        attrs={"class":"form-control",
-               "placeholder":"تکرار رمز عبور"}
+        attrs={"placeholder":"تکرار رمز عبور",
+               "inputmode": "numeric"}
     ))
     class Meta:
         model=UserModel
