@@ -1,4 +1,6 @@
-asgiref==3.11.1
 Django==5.2
+
+django-redis==7.0.0
+redis==8.0.1
+
 python-decouple==3.8
-sqlparse==0.5.5
