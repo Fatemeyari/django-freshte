@@ -12,6 +12,9 @@ from accounts.services.otp_service import generate_opt , send_otp
 
 
 class SignUpView(View):
+    """
+    Register a new user and send an OTP for verification
+    """
     template_name='accounts/signup.html'
     def get(self , request):
         form=SignUpForm()
@@ -46,6 +49,9 @@ class SignUpView(View):
         return render(request , self.template_name , {"form":form})
 
 class VerifySignUpOTPView(View):
+    """
+    Verify the OTP and complete user registration.
+    """
     template_name='accounts/verify_signup.html'
     def get(self , request ,phone_number):
         form=VerifySignUpOTPForm()

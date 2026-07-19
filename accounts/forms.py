@@ -4,6 +4,9 @@ from django.contrib.auth.forms import AuthenticationForm
 from .models import UserModel
 
 class SignUpForm(forms.ModelForm):
+    """
+    Form for user registration.
+    """
     password=forms.CharField(label="رمز عبور",widget=forms.PasswordInput(
         attrs={"placeholder":"رمز عبور",
                "inputmode": "numeric"}
@@ -71,18 +74,21 @@ class SignUpForm(forms.ModelForm):
 
 
 class VerifySignUpOTPForm(forms.Form):
-    otp = forms.CharField(label="کد تایید",max_length=6 , widget=forms.TextInput(
-        attrs=
-            {
-                "placeholder":"کد تایید را وارد کنید",
-                "autocomplete":"one-time-code",
-                "inputmode": "numeric"
-            }
-    ))
-    error_messages={
-        "otp":{
-            "required":"لطفاکد تایید را وارد کنید.",
-        }
-    }
+    """
+    Form for verifying the signup OTP.
+    """
+    otp = forms.CharField(label="کد تایید",max_length=6 ,
+                          error_messages={
+                              "required": "لطفاً کد تایید را وارد کنید.",
+                          },
+                          widget=forms.TextInput(
+                              attrs=
+                              {
+                                  "placeholder":"کد تایید را وارد کنید",
+                                  "autocomplete":"one-time-code",
+                                  "inputmode": "numeric"
+                              }
+                          ))
+
 
 
