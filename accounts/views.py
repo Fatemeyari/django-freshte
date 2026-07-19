@@ -1,14 +1,14 @@
 from django.shortcuts import render , redirect
-from django.views.generic import View, TemplateView
+from django.views.generic import View
 from django.contrib.auth.views import LoginView
 from django.contrib import messages
 from django.core.cache import cache
 from django.contrib.auth.hashers import make_password
 
 
-from .forms import SignUpForm
+from .forms import SignUpForm,VerifySignUpOTPForm
 from .models import UserModel
-from accounts.services.otp_service import generate_opt
+from accounts.services.otp_service import generate_opt , send_otp
 
 
 class SignUpView(View):
@@ -24,6 +24,7 @@ class SignUpView(View):
             user_exists = UserModel.objects.filter(phone_number=phone_number).exists()
             if user_exists:
                 messages.error(request, 'این شماره تلفن قبلا ثبت شده است.')
+                return render(request, self.template_name, {"form": form})
             else:
                 user_otp=generate_opt()
                 user_data={
@@ -39,10 +40,36 @@ class SignUpView(View):
                     "user_otp": user_otp,
                 }
                 cache.set(f"signup:{phone_number}", user_data , timeout=120)
-                return redirect("accounts/verify_signup.html")
-
+                send_otp(phone_number=phone_number,otp=user_otp)
+                return redirect("accounts:verify-signup" , phone_number=phone_number)
         messages.error(request, 'اطلاعات وارد شده نادرست میباشد.')
         return render(request , self.template_name , {"form":form})
+
+class VerifySignUpOTPView(View):
+    template_name='accounts/verify_signup.html'
+    def get(self , request ,phone_number):
+        form=VerifySignUpOTPForm()
+        return render(request , self.template_name , {"form":form, "phone_number":phone_number})
+
+    def post(self,request,phone_number):
+        form=VerifySignUpOTPForm(request.POST)
+        if form.is_valid():
+            otp=form.cleaned_data["otp"]
+            user_data=cache.get(f"signup:{phone_number}")
+            if not user_data:
+                messages.error(request, 'کد تایید منقضی شده است.')
+                return redirect("accounts:signup")
+            if otp != user_data["user_otp"]:
+                form.add_error("otp", 'کد تایید اشتباه است.')
+                return render(request , self.template_name , {"form":form , "phone_number":phone_number})
+            else:
+                user_data.pop("user_otp")
+                UserModel.objects.create(**user_data)
+                cache.delete(f"signup:{phone_number}")
+                messages.success(request, 'ثبت نام با موفقیت انجام شد.')
+                return redirect("accounts:signup")
+        return render(request, self.template_name, {"form": form, "phone_number": phone_number})
+
 
 
 

@@ -1,0 +1,186 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تایید شماره موبایل | کودکان فرشته‌اند</title>
+
+    <!-- Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- FontAwesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="{% static 'css/accounts/verify_signup.css' %}">
+
+</head>
+
+<body>
+
+<section class="otp-page">
+
+    <div class="otp-card">
+
+        <div class="otp-header">
+
+            <div class="title-row">
+
+                <i class="fa-solid fa-shield-halved wing"></i>
+
+                <h1>کودکان فرشته‌اند</h1>
+
+                <i class="fa-solid fa-shield-halved wing"></i>
+
+            </div>
+
+            <h2>
+
+                تایید شماره موبایل
+
+            </h2>
+
+            <p>
+
+                کد تایید ارسال شده به شماره
+
+                <strong>{{ phone_number }}</strong>
+
+                را وارد کنید.
+
+            </p>
+
+        </div>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="otp-form">
+                                {% if form.non_field_errors %}
+
+                    <div class="form-errors">
+
+                        {% for error in form.non_field_errors %}
+
+                            <p>{{ error }}</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+                <div class="input-box">
+
+                    <label for="{{ form.otp.id_for_label }}">
+
+                        کد تایید
+
+                        <span>*</span>
+
+                    </label>
+
+                    <div class="input-field">
+
+                        <i class="fa-solid fa-key"></i>
+
+                        {{ form.otp }}
+
+                    </div>
+
+                    {% if form.otp.errors %}
+
+                        <div class="field-errors">
+
+                            {% for error in form.otp.errors %}
+
+                                <p>{{ error }}</p>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="otp-info">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    <span>
+
+                        این کد تا
+
+                        <strong>۲ دقیقه</strong>
+
+                        معتبر است.
+
+                    </span>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="verify-btn">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    تایید کد
+
+                </button>
+                                <div class="resend-box">
+
+                    <p>
+
+                        کد را دریافت نکردید؟
+
+                    </p>
+
+                    <a href="{% url 'accounts:signup' %}">
+
+                        ارسال مجدد کد
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+        <div class="back-link">
+
+            <a href="{% url 'accounts:signup' %}">
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+                بازگشت به ثبت نام
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+
+</html>

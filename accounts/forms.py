@@ -69,3 +69,20 @@ class SignUpForm(forms.ModelForm):
             )
         return cleaned_data
 
+
+class VerifySignUpOTPForm(forms.Form):
+    otp = forms.CharField(label="کد تایید",max_length=6 , widget=forms.TextInput(
+        attrs=
+            {
+                "placeholder":"کد تایید را وارد کنید",
+                "autocomplete":"one-time-code",
+                "inputmode": "numeric"
+            }
+    ))
+    error_messages={
+        "otp":{
+            "required":"لطفاکد تایید را وارد کنید.",
+        }
+    }
+
+
