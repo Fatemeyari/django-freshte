@@ -16,15 +16,56 @@ class SignUpForm(forms.ModelForm):
         model=UserModel
         fields=['first_name', 'last_name','phone_number','email','national_code','educational_degree',
                 'field_of_study','telegram_id','contact_source','password','confirm_password']
+        error_messages={
+            "first_name":{
+                "required":"لطفا نام خود را وارد کنید.",
+            },
 
+            "last_name": {
+                "required": "لطفا نام خانوادگی  خود را وارد کنید.",
+            },
 
+            "phone_number": {
+                "required": "لطفا شماره تلفن خود را وارد کنید.",
+                "invalid": "شماره تلفن  وارد شده معتبر نیست .",
+                "unique": "این شماره تلفن قبلاً ثبت شده است.",
+            },
+            "email": {
+                "invalid": "ایمیل  وارد شده معتبر نیست .",
+                "unique": "این ایمیل قبلاً ثبت شده است.",
+            },
+            "national_code": {
+                "unique": "این کد ملی قبلاً ثبت شده است.",
+            },
+            "educational_degree": {
+                "required": "لطفا مدرک تحصیلی خود را وارد کنید.",
+            },
 
+            "field_of_study": {
+                "required": "لطفا رشته تحصیلی خود را وارد کنید.",
+            },
+
+            "contact_source": {
+                "required": "لطفا نحوه آشنایی خود را وارد کنید.",
+            },
+
+            "password": {
+                "required": "لطفا رمز عبور خود را وارد کنید.",
+            },
+
+            "confirm_password": {
+                "required": "لطفا تکرار رمز عبور خود را وارد کنید.",
+            },
+
+        }
     def clean(self):
         cleaned_data=super().clean()
         password=cleaned_data.get("password")
         confirm_password=cleaned_data.get("confirm_password")
         if password and confirm_password and password != confirm_password :
-            raise forms.ValidationError("رمز های وارد شده یکسان نیستند.")
+            self.add_error(
+                "confirm_password",
+                "رمزهای عبور وارد شده یکسان نیستند."
+            )
         return cleaned_data
-
 
