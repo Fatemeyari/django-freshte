@@ -1,4 +1,5 @@
 from django.shortcuts import render , redirect
+from django.urls import reverse_lazy
 from django.views.generic import View
 from django.contrib.auth.views import LoginView
 from django.contrib import messages
@@ -6,7 +7,7 @@ from django.core.cache import cache
 from django.contrib.auth.hashers import make_password
 
 
-from .forms import SignUpForm,VerifySignUpOTPForm
+from .forms import SignUpForm,VerifySignUpOTPForm , LoginForm
 from .models import UserModel
 from accounts.services.otp_service import generate_opt , send_otp
 
@@ -93,7 +94,18 @@ class VerifySignUpOTPView(View):
         return render(request, self.template_name, {"form": form, "phone_number":phone_number})
 
 
+class UserLoginView(LoginView):
+    form_class = LoginForm
+    template_name = 'accounts/login.html'
+    def form_valid(self, form):
+        user=form.get_user()
+        if not user.is_verified:
+            form.add_error(None, 'لطفاً ابتدا حساب کاربری خود را تأیید کنید.')
+            return self.form_invalid(form)
+        return super().form_valid(form)
 
+    def get_success_url(self):
+        return reverse_lazy('accounts:signup')
 
 
 
