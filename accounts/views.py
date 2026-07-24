@@ -1,7 +1,7 @@
 from django.shortcuts import render , redirect
 from django.urls import reverse_lazy
 from django.views.generic import View
-from django.contrib.auth.views import LoginView
+from django.contrib.auth.views import LoginView , LogoutView
 from django.contrib import messages
 from django.core.cache import cache
 from django.contrib.auth.hashers import make_password
@@ -108,6 +108,7 @@ class UserLoginView(LoginView):
         return reverse_lazy('accounts:signup')
 
 
-
+class UserLogoutView(LogoutView):
+    next_page = reverse_lazy('accounts:signup')
 
 
