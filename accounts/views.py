@@ -9,8 +9,8 @@ from django.contrib.auth.hashers import make_password
 
 from .forms import SignUpForm,VerifySignUpOTPForm , LoginForm
 from .models import UserModel
-from accounts.services.otp_service import generate_opt , send_otp
-
+from accounts.services.otp_service import generate_opt
+from .tasks import send_otp_task
 
 class SignUpView(View):
     """
@@ -45,7 +45,7 @@ class SignUpView(View):
                 }
                 cache.set(f"signup:{phone_number}", user_data , timeout=120)
                 try:
-                    send_otp(phone_number=phone_number,otp=user_otp)
+                    send_otp_task.delay(phone_number=phone_number,otp=user_otp)
                 except Exception as e:
                     cache.delete(f"signup:{phone_number}")
                     messages.error(request, 'ارسال کد تایید با خطا مواجه شد.')
@@ -95,6 +95,9 @@ class VerifySignUpOTPView(View):
 
 
 class UserLoginView(LoginView):
+    """
+    Authenticates users and allows login only for verified accounts.
+    """
     form_class = LoginForm
     template_name = 'accounts/login.html'
     def form_valid(self, form):
@@ -105,10 +108,13 @@ class UserLoginView(LoginView):
         return super().form_valid(form)
 
     def get_success_url(self):
-        return reverse_lazy('accounts:signup')
+        return redirect('accounts:signup')
 
 
 class UserLogoutView(LogoutView):
+    """
+    Logs out the authenticated user and redirects to the sign-up page.
+    """
     next_page = reverse_lazy('accounts:signup')
 
 
