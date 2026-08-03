@@ -1,16 +1,16 @@
 from django.shortcuts import render , redirect
 from django.urls import reverse_lazy
-from django.views.generic import View
+from django.views.generic import View, TemplateView
 from django.contrib.auth.views import LoginView , LogoutView
 from django.contrib import messages
 from django.core.cache import cache
 from django.contrib.auth.hashers import make_password
 
 
-from .forms import SignUpForm,VerifySignUpOTPForm , LoginForm
+from .forms import SignUpForm, VerifySignUpOTPForm , LoginForm , ForgotPasswordForm
 from .models import UserModel
 from accounts.services.otp_service import generate_opt
-from .tasks import send_otp_task
+from accounts.tasks import send_otp_task
 
 class SignUpView(View):
     """
@@ -90,9 +90,36 @@ class VerifySignUpOTPView(View):
                 cache.delete(f"signup:{phone_number}")
                 request.session.pop("signup_phone", None)
                 messages.success(request, 'ثبت نام با موفقیت انجام شد.')
-                return redirect("accounts:signup")
+                return redirect("accounts:home")
         return render(request, self.template_name, {"form": form, "phone_number":phone_number})
 
+class ResendVerifySignUpOTPView(View):
+    """
+    Resend a new OTP code for signup verification.
+    """
+    template_name='accounts/verify_signup.html'
+
+    def get(self , request):
+        phone_number = request.session.get("signup_phone")
+        if not phone_number:
+            messages.error(request, "ابتدا ثبت نام را انجام دهید.")
+            return redirect("accounts:signup")
+
+        user_data = cache.get(f"signup:{phone_number}")
+        if not user_data:
+            messages.error(request, 'کد تایید منقضی شده است.')
+            return redirect("accounts:signup")
+        otp=generate_opt()
+        try:
+            send_otp_task.delay(phone_number=phone_number, otp=otp)
+        except Exception as e:
+            messages.error(request, 'ارسال کد تایید با خطا مواجه شد.')
+            return redirect("accounts:verify-signup")
+
+        user_data["user_otp"]=otp
+        cache.set(f"signup:{phone_number}",user_data , timeout=120)
+        messages.success(request, "کد جدید ارسال شد.")
+        return redirect("accounts:verify-signup")
 
 class UserLoginView(LoginView):
     """
@@ -105,16 +132,48 @@ class UserLoginView(LoginView):
         if not user.is_verified:
             form.add_error(None, 'لطفاً ابتدا حساب کاربری خود را تأیید کنید.')
             return self.form_invalid(form)
+
         return super().form_valid(form)
-
     def get_success_url(self):
-        return redirect('accounts:signup')
+        return reverse_lazy('accounts:home')
 
+
+class ForgotPasswordView(TemplateView):
+    template_name='accounts/forgot_password.html'
+
+    def get(self, request):
+        form=ForgotPasswordForm()
+        return render(request,self.template_name , {"form":form})
+
+    def post(self, request):
+        form=ForgotPasswordForm(request.POST)
+        if form.is_valid():
+            try:
+                user=UserModel.objects.get(phone_number=form.cleaned_data["phone_number"])
+            except UserModel.DoesNotExist:
+                messages.error(request, 'کاربری با این شماره تلفن وجود ندارد.')
+                return redirect("accounts:signup")
+            else:
+                phone_number = form.cleaned_data["phone_number"]
+                request.session["user_phone_number"]=phone_number
+                user_otp=generate_opt()
+                try:
+                    send_otp_task.delay(phone_number=phone_number, otp=user_otp)
+                except Exception as e:
+                    messages.error(request, 'ارسال کد تایید با خطا مواجه شد.')
+                user_data={
+                    "phone_number":phone_number,
+                    "user_otp":user_otp,
+                }
+                cache.set(f"forgot_password:{phone_number}",user_data , timeout=120)
+                messages.success(request, 'کد تایید برای شما ارسال شد.')
+                return redirect("accounts:send-forgot-password-otp")
 
 class UserLogoutView(LogoutView):
     """
     Logs out the authenticated user and redirects to the sign-up page.
     """
     next_page = reverse_lazy('accounts:signup')
+
 
 

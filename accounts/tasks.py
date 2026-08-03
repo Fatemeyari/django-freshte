@@ -1,4 +1,4 @@
-from .services.otp_service import send_otp
+from accounts.services.otp_service import send_otp
 
 from celery import shared_task
 

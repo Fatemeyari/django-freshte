@@ -7,7 +7,9 @@ app_name='accounts'
 urlpatterns = [
     path('signup/' , views.SignUpView.as_view() , name='signup'),
     path('verify-signup/', views.VerifySignUpOTPView.as_view(), name='verify-signup'),
+    path('resend-otp/' , views.ResendVerifySignUpOTPView.as_view() ,name='resend-otp'),
     path('login/' , views.UserLoginView.as_view() , name='login'),
-    path('logout/', views.UserLogoutView.as_view() , name='logout')
+    path('forgot-password/', views.ForgotPasswordView.as_view() , name='forgot-password'),
+    path('logout/', views.UserLogoutView.as_view(), name='logout'),
 
 ]
