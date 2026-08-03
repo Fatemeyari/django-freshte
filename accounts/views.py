@@ -169,6 +169,33 @@ class ForgotPasswordView(TemplateView):
                 messages.success(request, 'کد تایید برای شما ارسال شد.')
                 return redirect("accounts:send-forgot-password-otp")
 
+class SendForgotOTPView(TemplateView):
+    template_name = 'accounts/send-forgot-password-otp.html'
+
+    def get(self , request):
+        form=VerifySignUpOTPForm()
+        return render(request, self.template_name , {"form":form})
+
+    def post(self , request):
+        form = VerifySignUpOTPForm(request.POST)
+        phone_number=request.session.get("user_phone_number")
+        user_data=cache.get(f"forgot_password:{phone_number}")
+        if not user_data:
+            messages.error(request, 'کد تایید منقضی شده است.')
+            return render(request, self.template_name, {"form": form})
+        else:
+            if form.is_valid():
+                otp=form.cleaned_data["otp"]
+                if user_data["user_otp"] != otp:
+                    form.add_error("otp", 'کد تایید وارد شده نادرست میباشد.')
+                    return render(request,self.template_name,{"form": form})
+                else:
+                    cache.delete(f"forgot_password:{phone_number}")
+                    request.session.pop("user_phone_number", None)
+                    return redirect("accounts:home")
+        return render(request, self.template_name)
+
+
 class UserLogoutView(LogoutView):
     """
     Logs out the authenticated user and redirects to the sign-up page.
@@ -176,4 +203,6 @@ class UserLogoutView(LogoutView):
     next_page = reverse_lazy('accounts:signup')
 
 
+class Home(TemplateView):
+    template_name = 'accounts/home.html'
 
