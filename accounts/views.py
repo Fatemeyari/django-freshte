@@ -139,6 +139,9 @@ class UserLoginView(LoginView):
 
 
 class ForgotPasswordView(TemplateView):
+    """
+    Handle forgot password requests and send an OTP to the user's phone number.
+    """
     template_name='accounts/forgot_password.html'
 
     def get(self, request):
@@ -170,6 +173,9 @@ class ForgotPasswordView(TemplateView):
                 return redirect("accounts:send-forgot-password-otp")
 
 class SendForgotOTPView(TemplateView):
+    """
+    Verify the OTP sent to the user for the forgot password
+    """
     template_name = 'accounts/send-forgot-password-otp.html'
 
     def get(self , request):
@@ -194,6 +200,33 @@ class SendForgotOTPView(TemplateView):
                     request.session.pop("user_phone_number", None)
                     return redirect("accounts:home")
         return render(request, self.template_name)
+
+class ResendForgotPasswordOTPView(View):
+    """
+    Generate and resend a new OTP for the forgot password process.
+    """
+    template_name='accounts/send-forgot-password-otp.html'
+    def get(self , request):
+        form=VerifySignUpOTPForm()
+        phone_number=request.session.get("user_phone_number")
+        if not phone_number:
+            messages.error(request, "مجددا تلاش کنید.")
+            return redirect("accounts:forgot_password")
+        else:
+            otp=generate_opt()
+            user_data=cache.get(f"forgot_password:{phone_number}")
+            if not user_data:
+                messages.error(request, 'کد تایید منقضی شده است.')
+                return render(request, self.template_name, {"form": form})
+            try:
+                send_otp_task.delay(phone_number=phone_number, otp=otp)
+            except Exception as e:
+                messages.error(request, 'ارسال کد تایید با خططا مواجه شد.')
+
+            user_data["user_otp"] = otp
+            cache.set(f"forgot_password:{phone_number}", user_data, timeout=120)
+            messages.success(request, 'کد تایید با موفقیت ارسال شد.')
+            return redirect("accounts:send-forgot-password-otp")
 
 
 class UserLogoutView(LogoutView):
