@@ -102,3 +102,39 @@ class ForgotPasswordForm(forms.Form):
                                    {
                                        "required":"لطفا شماره تلفن خود را وارد کنید.",
                                    })
+
+
+
+class ChangePassword(forms.Form):
+
+    password = forms.CharField(label="رمز عبور", widget=forms.PasswordInput(
+        attrs={"placeholder": "رمز عبور",
+               "inputmode": "numeric"}
+    ))
+    confirm_password = forms.CharField(label="تکرار رمز عبور", widget=forms.PasswordInput(
+        attrs={"placeholder": "تکرار رمز عبور",
+               "inputmode": "numeric"}
+    ))
+
+    error_messages = {
+        "password": {
+            "required": "لطفا رمز عبور خود را وارد کنید.",
+        },
+
+        "confirm_password": {
+            "required": "لطفا تکرار رمز عبور خود را وارد کنید.",
+        },
+
+    }
+
+    def clean(self):
+        cleaned_data = super().clean()
+        password = cleaned_data.get("password")
+        confirm_password = cleaned_data.get("confirm_password")
+        if password and confirm_password and password != confirm_password:
+            self.add_error(
+                "confirm_password",
+                "رمزهای عبور وارد شده یکسان نیستند."
+            )
+        return cleaned_data
+

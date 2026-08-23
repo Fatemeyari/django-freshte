@@ -7,7 +7,7 @@ from django.core.cache import cache
 from django.contrib.auth.hashers import make_password
 
 
-from .forms import SignUpForm, VerifySignUpOTPForm , LoginForm , ForgotPasswordForm
+from .forms import SignUpForm, VerifySignUpOTPForm , LoginForm , ForgotPasswordForm , ChangePassword
 from .models import UserModel
 from accounts.services.otp_service import generate_opt
 from accounts.tasks import send_otp_task
@@ -197,8 +197,7 @@ class SendForgotOTPView(TemplateView):
                     return render(request,self.template_name,{"form": form})
                 else:
                     cache.delete(f"forgot_password:{phone_number}")
-                    request.session.pop("user_phone_number", None)
-                    return redirect("accounts:home")
+                    return redirect("accounts:change-password")
         return render(request, self.template_name)
 
 class ResendForgotPasswordOTPView(View):
@@ -227,6 +226,30 @@ class ResendForgotPasswordOTPView(View):
             cache.set(f"forgot_password:{phone_number}", user_data, timeout=120)
             messages.success(request, 'کد تایید با موفقیت ارسال شد.')
             return redirect("accounts:send-forgot-password-otp")
+
+
+class ChangePasswordView(View):
+    """
+    Change the password for the user identified by their phone number.
+    """
+    template_name='accounts/change_password.html'
+
+    def get(self , request):
+        form=ChangePassword()
+        return render(request, self.template_name , {"form":form})
+
+    def post(self, request):
+        form=ChangePassword(request.POST)
+        if form.is_valid():
+            user_obj = UserModel.objects.get(phone_number=request.session.get("user_phone_number"))
+            user_obj.set_password(form.cleaned_data["password"])
+            user_obj.save()
+            messages.success(request, 'رمز عبور با موفقیت تغییر یافت.')
+            return redirect("accounts:login")
+        else:
+            messages.error(request, "مجددا تلاش کنید.")
+            return render(request,self.template_name,{"form": form})
+
 
 
 class UserLogoutView(LogoutView):
