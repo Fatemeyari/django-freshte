@@ -14,6 +14,5 @@ urlpatterns = [
     path("forgot-password/resend-otp/",views.ResendForgotPasswordOTPView.as_view(),name="resend-forgot-password-otp"),
     path("change-password/" , views.ChangePasswordView.as_view() , name='change-password'),
     path('logout/', views.UserLogoutView.as_view(), name='logout'),
-    path('home/', views.Home.as_view(), name='home'),
 
 ]

@@ -259,6 +259,3 @@ class UserLogoutView(LogoutView):
     next_page = reverse_lazy('accounts:signup')
 
 
-class Home(TemplateView):
-    template_name = 'accounts/home.html'
-
