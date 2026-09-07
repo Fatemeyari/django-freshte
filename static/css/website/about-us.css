@@ -1,0 +1,1055 @@
+/*=========================================
+            About Page
+=========================================*/
+
+.about-page{
+    width:100%;
+}
+
+
+
+/*=========================================
+            About Hero
+=========================================*/
+
+.about-hero{
+    width:100%;
+
+    padding:65px 25px 75px;
+
+    text-align:center;
+
+    background:
+        linear-gradient(
+            180deg,
+            #f9fdf9,
+            #edf8f1
+        );
+
+    border-bottom:1px solid var(--border);
+}
+
+
+.about-hero-image{
+    width:100%;
+    max-width:1050px;
+    height:390px;
+
+    margin:0 auto 40px;
+
+    overflow:hidden;
+
+    border-radius:28px;
+
+    box-shadow:var(--shadow);
+}
+
+
+.about-hero-image img{
+    width:100%;
+    height:100%;
+
+    display:block;
+
+    object-fit:cover;
+}
+
+
+.about-hero-content{
+    width:100%;
+    max-width:800px;
+
+    margin:0 auto;
+}
+
+
+.about-badge{
+    display:inline-flex;
+    align-items:center;
+
+    gap:8px;
+
+    padding:8px 16px;
+
+    margin-bottom:18px;
+
+    background:var(--primary-light);
+    color:var(--primary-dark);
+
+    border:1px solid rgba(46,139,87,.10);
+
+    border-radius:30px;
+
+    font-size:12px;
+    font-weight:600;
+}
+
+
+.about-badge i{
+    color:var(--primary);
+
+    font-size:13px;
+}
+
+
+.about-hero h1{
+    margin:0 0 14px;
+
+    color:var(--primary-dark);
+
+    font-size:38px;
+    font-weight:800;
+
+    line-height:1.5;
+}
+
+
+.about-hero p{
+    max-width:650px;
+
+    margin:0 auto;
+
+    color:var(--text-light);
+
+    font-size:14px;
+
+    line-height:2.2;
+}
+
+
+
+/*=========================================
+            General Section
+=========================================*/
+
+.about-section{
+    width:100%;
+
+    padding:90px 25px;
+}
+
+
+.about-container{
+    width:100%;
+    max-width:1150px;
+
+    margin:0 auto;
+}
+
+
+
+/*=========================================
+            Section Heading
+=========================================*/
+
+.section-heading{
+    max-width:750px;
+
+    margin:0 auto 55px;
+
+    text-align:center;
+}
+
+
+.section-badge{
+    display:inline-block;
+
+    padding:7px 16px;
+
+    margin-bottom:14px;
+
+    background:var(--primary-light);
+    color:var(--primary-dark);
+
+    border-radius:30px;
+
+    font-size:12px;
+    font-weight:600;
+}
+
+
+.section-heading h2{
+    margin:0;
+
+    color:var(--text);
+
+    font-size:30px;
+    font-weight:800;
+
+    line-height:1.7;
+}
+
+
+.heading-line{
+    width:55px;
+    height:4px;
+
+    margin:18px auto 0;
+
+    background:var(--primary);
+
+    border-radius:10px;
+}
+
+
+
+/*=========================================
+            Vision Section
+=========================================*/
+
+.vision-section{
+    background:var(--white);
+}
+
+
+.vision-content{
+    display:flex;
+    align-items:flex-start;
+
+    gap:30px;
+
+    max-width:950px;
+
+    margin:0 auto;
+
+    padding:40px;
+
+    background:var(--background);
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+}
+
+
+.vision-icon{
+    flex:0 0 70px;
+
+    width:70px;
+    height:70px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:var(--primary-light);
+
+    color:var(--primary);
+
+    border-radius:20px;
+
+    font-size:28px;
+}
+
+
+.vision-text{
+    flex:1;
+}
+
+
+.vision-text h3{
+    margin:0 0 20px;
+
+    color:var(--primary-dark);
+
+    font-size:21px;
+    font-weight:800;
+
+    line-height:1.8;
+}
+
+
+.vision-text p{
+    margin:0 0 15px;
+
+    color:var(--text-light);
+
+    font-size:14px;
+
+    line-height:2.3;
+}
+
+
+.vision-text p:last-child{
+    margin-bottom:0;
+}
+
+
+
+/*=========================================
+            Mission Section
+=========================================*/
+
+.mission-section{
+    background:var(--background);
+}
+
+
+.mission-intro{
+    max-width:850px;
+
+    margin:0 auto 50px;
+
+    text-align:center;
+}
+
+
+.mission-intro p{
+    margin:0 0 12px;
+
+    color:var(--text-light);
+
+    font-size:14px;
+
+    line-height:2.3;
+}
+
+
+.mission-intro p:first-child{
+    color:var(--text);
+
+    font-size:17px;
+
+    font-weight:600;
+}
+
+
+.mission-intro p:last-child{
+    margin-bottom:0;
+}
+
+
+
+/*=========================================
+            Mission Cards
+=========================================*/
+
+.mission-grid{
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:25px;
+}
+
+
+.mission-card{
+    padding:32px 28px;
+
+    text-align:center;
+
+    background:var(--white);
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+
+    transition:.3s ease;
+}
+
+
+.mission-card:hover{
+    transform:translateY(-5px);
+
+    box-shadow:var(--shadow-hover);
+}
+
+
+.mission-card-icon{
+    margin-bottom:14px;
+
+    color:var(--primary);
+
+    font-size:19px;
+}
+
+
+.mission-card h3{
+    margin:0 0 12px;
+
+    color:var(--text);
+
+    font-size:16px;
+    font-weight:800;
+
+    line-height:1.8;
+}
+
+
+.mission-card p{
+    margin:0;
+
+    color:var(--text-light);
+
+    font-size:12px;
+
+    line-height:2.2;
+}
+
+
+
+/*=========================================
+            Goals Section
+=========================================*/
+
+.goals-section{
+    background:var(--white);
+}
+
+
+.goals-grid{
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:22px;
+}
+
+
+.goal-card{
+    display:flex;
+    align-items:flex-start;
+
+    gap:22px;
+
+    padding:30px;
+
+    background:var(--background);
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    transition:.3s ease;
+}
+
+
+.goal-card:hover{
+    transform:translateY(-5px);
+
+    background:var(--white);
+
+    box-shadow:var(--shadow-hover);
+}
+
+
+.goal-icon{
+    flex:0 0 60px;
+
+    width:60px;
+    height:60px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:var(--primary);
+
+    color:var(--white);
+
+    border-radius:18px;
+
+    font-size:22px;
+}
+
+
+.goal-content{
+    flex:1;
+}
+
+
+.goal-content h3{
+    margin:0 0 10px;
+
+    color:var(--primary-dark);
+
+    font-size:17px;
+    font-weight:800;
+}
+
+
+.goal-content p{
+    margin:0;
+
+    color:var(--text-light);
+
+    font-size:13px;
+
+    line-height:2.2;
+}
+
+
+
+/*=========================================
+            Values Section
+=========================================*/
+
+.values-section{
+    background:var(--background);
+}
+
+
+.values-grid{
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:25px;
+}
+
+
+.value-card{
+    overflow:hidden;
+
+    background:var(--white);
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+
+    transition:.3s ease;
+}
+
+
+.value-card:hover{
+    transform:translateY(-7px);
+
+    box-shadow:var(--shadow-hover);
+}
+
+
+
+/*=========================================
+            Value Icon
+=========================================*/
+
+.value-icon{
+    padding:28px 28px 0;
+
+    color:var(--primary);
+
+    text-align:right;
+
+    font-size:22px;
+}
+
+
+.value-icon i{
+    display:inline-block;
+
+    transition:.3s ease;
+}
+
+
+.value-card:hover .value-icon i{
+    transform:scale(1.08);
+}
+
+
+
+/*=========================================
+            Value Content
+=========================================*/
+
+.value-content{
+    padding:20px 28px 28px;
+}
+
+
+.value-content > span{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    width:35px;
+    height:35px;
+
+    margin-bottom:15px;
+
+    background:var(--primary-light);
+
+    color:var(--primary-dark);
+
+    border-radius:10px;
+
+    font-size:11px;
+    font-weight:800;
+}
+
+
+.value-content h3{
+    margin:0 0 12px;
+
+    color:var(--text);
+
+    font-size:18px;
+    font-weight:800;
+}
+
+
+.value-content p{
+    margin:0;
+
+    color:var(--text-light);
+
+    font-size:13px;
+
+    line-height:2.2;
+}
+
+
+
+/*=========================================
+            Join Section
+=========================================*/
+
+.about-join{
+    width:100%;
+
+    padding:85px 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary-dark),
+            var(--primary)
+        );
+
+    text-align:center;
+}
+
+
+.about-join-content{
+    max-width:700px;
+
+    margin:0 auto;
+}
+
+
+.about-join-icon{
+    width:70px;
+    height:70px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin:0 auto 22px;
+
+    background:rgba(255,255,255,.15);
+
+    color:var(--white);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    border-radius:20px;
+
+    font-size:27px;
+}
+
+
+.about-join h2{
+    margin:0 0 14px;
+
+    color:var(--white);
+
+    font-size:30px;
+    font-weight:800;
+}
+
+
+.about-join p{
+    margin:0 auto 28px;
+
+    color:rgba(255,255,255,.85);
+
+    font-size:14px;
+
+    line-height:2.2;
+}
+
+
+.about-join-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:10px;
+
+    min-width:175px;
+
+    padding:13px 25px;
+
+    background:var(--white);
+
+    color:var(--primary-dark);
+
+    border-radius:12px;
+
+    font-size:13px;
+    font-weight:700;
+
+    text-decoration:none;
+
+    transition:.3s ease;
+}
+
+
+.about-join-button:hover{
+    transform:translateY(-3px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+
+.about-join-button i{
+    font-size:12px;
+}
+
+
+
+/*=========================================
+            Responsive 1050px
+=========================================*/
+
+@media(max-width:1050px){
+
+    .mission-grid{
+        grid-template-columns:1fr;
+
+        max-width:600px;
+
+        margin:0 auto;
+    }
+
+
+    .values-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+
+    .value-card:last-child{
+        grid-column:1 / -1;
+
+        max-width:550px;
+        width:100%;
+
+        margin:0 auto;
+    }
+
+}
+
+
+
+/*=========================================
+            Responsive 768px
+=========================================*/
+
+@media(max-width:768px){
+
+    .about-hero{
+        padding:50px 20px 60px;
+    }
+
+
+    .about-hero-image{
+        height:300px;
+
+        margin-bottom:32px;
+
+        border-radius:22px;
+    }
+
+
+    .about-hero h1{
+        font-size:30px;
+    }
+
+
+    .about-hero p{
+        font-size:13px;
+    }
+
+
+    .about-section{
+        padding:70px 20px;
+    }
+
+
+    .section-heading{
+        margin-bottom:40px;
+    }
+
+
+    .section-heading h2{
+        font-size:25px;
+    }
+
+
+    .vision-content{
+        padding:30px;
+    }
+
+
+    .goals-grid{
+        grid-template-columns:1fr;
+    }
+
+
+    .values-grid{
+        grid-template-columns:1fr;
+    }
+
+
+    .value-card:last-child{
+        grid-column:auto;
+
+        max-width:none;
+    }
+
+
+    .about-join{
+        padding:70px 20px;
+    }
+
+
+    .about-join h2{
+        font-size:26px;
+    }
+
+}
+
+
+
+/*=========================================
+            Responsive 550px
+=========================================*/
+
+@media(max-width:550px){
+
+    .about-hero{
+        padding:40px 18px 50px;
+    }
+
+
+    .about-hero-image{
+        height:230px;
+
+        margin-bottom:28px;
+
+        border-radius:18px;
+    }
+
+
+    .about-hero h1{
+        font-size:26px;
+    }
+
+
+    .about-hero p{
+        font-size:12px;
+
+        line-height:2.1;
+    }
+
+
+    .about-section{
+        padding:55px 18px;
+    }
+
+
+    .section-heading h2{
+        font-size:22px;
+    }
+
+
+    .section-badge{
+        font-size:11px;
+    }
+
+
+    .vision-content{
+        flex-direction:column;
+
+        gap:20px;
+
+        padding:25px;
+    }
+
+
+    .vision-icon{
+        flex:0 0 60px;
+
+        width:60px;
+        height:60px;
+
+        border-radius:17px;
+
+        font-size:23px;
+    }
+
+
+    .vision-text h3{
+        font-size:17px;
+    }
+
+
+    .vision-text p{
+        font-size:12px;
+
+        line-height:2.2;
+    }
+
+
+    .mission-intro{
+        margin-bottom:40px;
+    }
+
+
+    .mission-intro p{
+        font-size:12px;
+    }
+
+
+    .mission-intro p:first-child{
+        font-size:15px;
+    }
+
+
+    .mission-card{
+        padding:28px 22px;
+    }
+
+
+    .mission-card-icon{
+        font-size:18px;
+    }
+
+
+    .mission-card h3{
+        font-size:15px;
+    }
+
+
+    .mission-card p{
+        font-size:12px;
+    }
+
+
+    .goal-card{
+        gap:17px;
+
+        padding:25px;
+    }
+
+
+    .goal-icon{
+        flex:0 0 50px;
+
+        width:50px;
+        height:50px;
+
+        font-size:19px;
+    }
+
+
+    .goal-content h3{
+        font-size:15px;
+    }
+
+
+    .goal-content p{
+        font-size:12px;
+    }
+
+
+    .value-icon{
+        padding:24px 24px 0;
+
+        font-size:20px;
+    }
+
+
+    .value-content{
+        padding:18px 24px 24px;
+    }
+
+
+    .value-content h3{
+        font-size:16px;
+    }
+
+
+    .value-content p{
+        font-size:12px;
+    }
+
+
+    .about-join{
+        padding:60px 18px;
+    }
+
+
+    .about-join h2{
+        font-size:23px;
+    }
+
+
+    .about-join p{
+        font-size:12px;
+    }
+
+}
+
+
+
+/*=========================================
+            Responsive 380px
+=========================================*/
+
+@media(max-width:380px){
+
+    .about-hero-image{
+        height:200px;
+    }
+
+
+    .about-hero h1{
+        font-size:23px;
+    }
+
+
+    .section-heading h2{
+        font-size:20px;
+    }
+
+
+    .vision-content{
+        padding:20px;
+    }
+
+
+    .mission-card,
+    .goal-card{
+        padding:20px;
+    }
+
+
+    .value-icon{
+        padding:20px 20px 0;
+
+        font-size:18px;
+    }
+
+
+    .value-content{
+        padding:16px 20px 20px;
+    }
+
+}

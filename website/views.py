@@ -7,3 +7,6 @@ class HomeView(TemplateView):
 
 class ContactUsView(TemplateView):
     template_name = 'website/contact-us.html'
+
+class AboutUsView(TemplateView):
+    template_name = 'website/about-us.html'
