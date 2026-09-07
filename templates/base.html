@@ -13,17 +13,13 @@
     >
 
     <title>
-
         {% block title %}
             کودکان فرشته‌اند
         {% endblock %}
-
     </title>
 
 
-    <!-- ==============================
-            Google Font
-    =============================== -->
+    <!-- Google Fonts -->
 
     <link
         rel="preconnect"
@@ -42,9 +38,7 @@
     >
 
 
-    <!-- ==============================
-            Font Awesome
-    =============================== -->
+    <!-- Font Awesome -->
 
     <link
         rel="stylesheet"
@@ -52,9 +46,7 @@
     >
 
 
-    <!-- ==============================
-            Base CSS
-    =============================== -->
+    <!-- Base CSS -->
 
     <link
         rel="stylesheet"
@@ -62,9 +54,7 @@
     >
 
 
-    <!-- ==============================
-            Page CSS
-    =============================== -->
+    <!-- Page Specific CSS -->
 
     {% block extra_css %}
     {% endblock %}
@@ -75,18 +65,14 @@
 <body>
 
 
-    <!-- =================================
-            Header
-    ================================== -->
+    <!-- ==================== HEADER ==================== -->
 
     <header class="site-header">
 
         <div class="header-container">
 
 
-            <!-- ==========================
-                    Logo
-            =========================== -->
+            <!-- Logo -->
 
             <a
                 href="."
@@ -115,21 +101,21 @@
             </a>
 
 
-            <!-- ==========================
-                    Navigation
-            =========================== -->
+            <!-- Navigation -->
 
             <nav class="site-nav">
 
 
                 <a
-                    href="."
+                    href="{% url 'website:home' %}"
                     class="nav-item"
                 >
 
                     <i class="fa-solid fa-house"></i>
 
-                    خانه
+                    <span>
+                        خانه
+                    </span>
 
                 </a>
 
@@ -141,7 +127,9 @@
 
                     <i class="fa-solid fa-heart"></i>
 
-                    درباره ما
+                    <span>
+                        درباره ما
+                    </span>
 
                 </a>
 
@@ -153,19 +141,23 @@
 
                     <i class="fa-solid fa-people-group"></i>
 
-                    تیم‌ها
+                    <span>
+                        تیم‌ها
+                    </span>
 
                 </a>
 
 
                 <a
-                    href="#"
+                    href="{% url 'website:contact-us' %}"
                     class="nav-item"
                 >
 
                     <i class="fa-solid fa-phone"></i>
 
-                    تماس با ما
+                    <span>
+                        تماس با ما
+                    </span>
 
                 </a>
 
@@ -173,9 +165,7 @@
             </nav>
 
 
-            <!-- ==========================
-                    User Actions
-            =========================== -->
+            <!-- Header Actions -->
 
             <div class="header-actions">
 
@@ -189,6 +179,7 @@
                         href="#"
                         class="header-action"
                         title="پروفایل"
+                        aria-label="پروفایل"
                     >
 
                         <i class="fa-regular fa-user"></i>
@@ -198,15 +189,26 @@
 
                     <!-- Logout -->
 
-                    <a
-                        href="#"
-                        class="header-action"
-                        title="خروج"
+                    <form
+                        method="post"
+                        action="{% url 'accounts:logout' %}"
+                        class="header-action-form"
                     >
 
-                        <i class="fa-solid fa-right-from-bracket"></i>
+                        {% csrf_token %}
 
-                    </a>
+                        <button
+                            type="submit"
+                            class="header-action"
+                            title="خروج"
+                            aria-label="خروج"
+                        >
+
+                            <i class="fa-solid fa-right-from-bracket"></i>
+
+                        </button>
+
+                    </form>
 
 
                 {% else %}
@@ -215,9 +217,10 @@
                     <!-- Login -->
 
                     <a
-                        href="#"
+                        href="{% url 'accounts:login' %}"
                         class="header-action"
                         title="ورود"
+                        aria-label="ورود"
                     >
 
                         <i class="fa-solid fa-right-to-bracket"></i>
@@ -230,14 +233,13 @@
 
             </div>
 
+
         </div>
 
     </header>
 
 
-    <!-- =================================
-            Main Content
-    ================================== -->
+    <!-- ==================== MAIN ==================== -->
 
     <main>
 
@@ -247,19 +249,14 @@
     </main>
 
 
-    <!-- =================================
-            Footer
-    ================================== -->
+    <!-- ==================== FOOTER ==================== -->
 
     <footer class="site-footer">
-
 
         <div class="footer-container">
 
 
-            <!-- ==========================
-                    Footer Brand
-            =========================== -->
+            <!-- Footer Brand -->
 
             <div class="footer-brand">
 
@@ -336,12 +333,11 @@
 
                 </div>
 
+
             </div>
 
 
-            <!-- ==========================
-                    Sitemap
-            =========================== -->
+            <!-- Sitemap -->
 
             <div class="footer-column">
 
@@ -351,22 +347,19 @@
                 </h3>
 
 
-                <a href="#">
+                <a href="{% url 'website:home' %}">
                     خانه
                 </a>
-
 
                 <a href="#">
                     درباره ما
                 </a>
 
-
                 <a href="#">
                     تیم‌ها
                 </a>
 
-
-                <a href="#">
+                <a href="{% url 'website:contact-us' %}">
                     تماس با ما
                 </a>
 
@@ -374,9 +367,7 @@
             </div>
 
 
-            <!-- ==========================
-                    Contact
-            =========================== -->
+            <!-- Contact -->
 
             <div class="footer-column">
 
@@ -386,7 +377,7 @@
                 </h3>
 
 
-                <!-- Main Phone -->
+                <!-- Organization Phone -->
 
                 <div class="footer-contact">
 
@@ -476,9 +467,7 @@
             </div>
 
 
-            <!-- ==========================
-                    Address
-            =========================== -->
+            <!-- Address -->
 
             <div class="footer-column">
 
@@ -507,7 +496,7 @@
                 </div>
 
 
-                <!-- Quote -->
+                <!-- Footer Quote -->
 
                 <div class="footer-quote">
 
@@ -532,9 +521,7 @@
         </div>
 
 
-        <!-- =================================
-                Footer Bottom
-        ================================== -->
+        <!-- Footer Bottom -->
 
         <div class="footer-bottom">
 
@@ -548,9 +535,13 @@
                     | تمامی حقوق محفوظ است.
 
                 </p>
+                <p>
+                    مؤسسه خیریه کودکان فرشته ایرانیان · شماره ثبت ۴۰۵۸۹
+                </p>
 
 
             </div>
+
 
         </div>
 
@@ -558,9 +549,7 @@
     </footer>
 
 
-    <!-- =================================
-            Messages
-    ================================== -->
+    <!-- Django Messages -->
 
     {% include 'messages.html' %}
 
@@ -568,4 +557,3 @@
 </body>
 
 </html>
-
