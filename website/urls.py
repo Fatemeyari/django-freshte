@@ -6,5 +6,6 @@ app_name='website'
 
 urlpatterns = [
     path('', views.HomeView.as_view(), name='home'),
+    path('contact-us', views.ContactUsView.as_view(), name='contact-us'),
 
 ]
