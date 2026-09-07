@@ -135,7 +135,7 @@ class UserLoginView(LoginView):
 
         return super().form_valid(form)
     def get_success_url(self):
-        return reverse_lazy('accounts:home')
+        return reverse_lazy('website:home')
 
 
 class ForgotPasswordView(TemplateView):
@@ -256,6 +256,6 @@ class UserLogoutView(LogoutView):
     """
     Logs out the authenticated user and redirects to the sign-up page.
     """
-    next_page = reverse_lazy('accounts:signup')
+    next_page = reverse_lazy('website:home')
 
 
