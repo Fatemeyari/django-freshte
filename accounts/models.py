@@ -62,6 +62,7 @@ class UserModel(AbstractBaseUser , PermissionsMixin):
     educational_degree=models.CharField(max_length=255)
     telegram_id=models.CharField(max_length=255 , null=True , blank=True , unique=True)
     field_of_study=models.CharField(max_length=255)
+    job=models.CharField(max_length=255)
     type=models.CharField(choices=UserType.choices , default=UserType.normal.value)
     contact_source=models.CharField(max_length=255)
     created_at=models.DateTimeField(auto_now_add=True)
