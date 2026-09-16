@@ -18,7 +18,7 @@ class SignUpForm(forms.ModelForm):
     class Meta:
         model=UserModel
         fields=['first_name', 'last_name','phone_number','email','national_code','educational_degree',
-                'field_of_study','telegram_id','contact_source','password','confirm_password']
+                'field_of_study','job','telegram_id','contact_source','password','confirm_password']
         error_messages={
             "first_name":{
                 "required":"لطفا نام خود را وارد کنید.",
@@ -46,6 +46,10 @@ class SignUpForm(forms.ModelForm):
 
             "field_of_study": {
                 "required": "لطفا رشته تحصیلی خود را وارد کنید.",
+            },
+
+            "job": {
+                "required": "لطفا شغل خود را وارد کنید.",
             },
 
             "contact_source": {

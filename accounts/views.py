@@ -38,6 +38,8 @@ class SignUpView(View):
                     "email": form.cleaned_data["email"],
                     "national_code": form.cleaned_data["national_code"],
                     "educational_degree": form.cleaned_data["educational_degree"],
+                    "field_of_study": form.cleaned_data["field_of_study"],
+                    "job": form.cleaned_data["job"],
                     "telegram_id": form.cleaned_data["telegram_id"],
                     "contact_source": form.cleaned_data["contact_source"],
                     "password": make_password(form.cleaned_data["password"]),
@@ -90,7 +92,7 @@ class VerifySignUpOTPView(View):
                 cache.delete(f"signup:{phone_number}")
                 request.session.pop("signup_phone", None)
                 messages.success(request, 'ثبت نام با موفقیت انجام شد.')
-                return redirect("accounts:home")
+                return redirect("website:home")
         return render(request, self.template_name, {"form": form, "phone_number":phone_number})
 
 class ResendVerifySignUpOTPView(View):

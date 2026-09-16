@@ -280,6 +280,30 @@
 
                 </div>
 
+                <div class="input-box">
+
+                    <label for="job">
+                        شغل
+                        <span>*</span>
+                    </label>
+
+                    <div class="input-field">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                        <input
+                            type="text"
+                            id="job"
+                            name="job"
+                            value="{{ form.job.value|default:'' }}"
+                            placeholder="مهندس مکانیک"
+                            maxlength="255"
+                            required>
+
+                    </div>
+
+                </div>
+
                 <!-- آیدی تلگرام -->
                 <div class="input-box">
 
