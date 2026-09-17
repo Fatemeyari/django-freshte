@@ -18,7 +18,7 @@ class VolunteerEducation(models.Model):
     play_therapy=models.BooleanField(default=False)
     teaching_fields=models.TextField(null=True, blank=True)
     commitment_months=models.PositiveIntegerField(validators=[MinValueValidator(1), MaxValueValidator(12)])
-    birth_date=models.DateTimeField()
+    birth_date=models.DateField()
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
