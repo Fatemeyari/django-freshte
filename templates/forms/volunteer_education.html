@@ -1,0 +1,813 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+<link rel="stylesheet" href="{% static 'css/forms/volunteer_education.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="volunteer-page">
+
+    <!-- =========================
+         Page Header
+    ========================== -->
+
+    <div class="volunteer-header">
+
+        <div class="volunteer-header-icon">
+            <i class="fas fa-chalkboard-teacher"></i>
+        </div>
+
+        <div class="volunteer-header-content">
+
+            <span class="volunteer-eyebrow">
+                همکاری با ما
+            </span>
+
+            <h1>
+                ثبت‌نام داوطلبان آموزش
+            </h1>
+
+            <p>
+                اگر علاقه‌مند به آموزش و فعالیت با کودکان هستید،
+                می‌توانید با تکمیل فرم زیر به تیم آموزش بپیوندید.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         Required Hint
+    ========================== -->
+
+    <div class="form-required-hint">
+
+        <span class="required">
+            *
+        </span>
+
+        <span>
+            تکمیل فیلدهای دارای ستاره الزامی است.
+        </span>
+
+        <span class="optional">
+            اختیاری
+        </span>
+
+        <span>
+            فقط برای فیلدهای اختیاری استفاده شده است.
+        </span>
+
+    </div>
+
+
+    <!-- =========================
+         Activity Description
+    ========================== -->
+
+    <div class="activity-description">
+
+        <div class="activity-description-icon">
+            <i class="fas fa-info-circle"></i>
+        </div>
+
+        <div class="activity-description-content">
+
+            <h2>
+                شرح فعالیت تیم آموزش
+            </h2>
+
+            <p>
+                در تیم آموزش خیریۀ کودکان فرشته‌اند افراد در زمینه‌های مختلفی
+                می‌توانند فعالیت کنند
+                <strong>(دو ساعت در هفته)</strong>.
+                این فعالیت‌ها بدین شرح هستند:
+            </p>
+
+
+            <div class="activity-list">
+
+                <!-- Teaching at Centers -->
+
+                <div class="activity-item">
+
+                    <span class="activity-item-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            تدریس در مراکز:
+                        </strong>
+
+                        <p>
+                            تدریس حضوری در مراکز نگهداری کودکان
+                            بی‌سرپرست و بدسرپرست.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Online Teaching -->
+
+                <div class="activity-item">
+
+                    <span class="activity-item-icon">
+                        <i class="fas fa-laptop"></i>
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            تدریس آنلاین:
+                        </strong>
+
+                        <p>
+                            تدریس برای مددجویان و مراکز نگهداری.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Hospital Teaching -->
+
+                <div class="activity-item">
+
+                    <span class="activity-item-icon">
+                        <i class="fas fa-hospital"></i>
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            تدریس در بیمارستان:
+                        </strong>
+
+                        <p>
+                            تدریس برای کودکانی که مدت زیادی بستری هستند.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Playing With Children -->
+
+                <div class="activity-item">
+
+                    <span class="activity-item-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            بازی با کودکان بستری:
+                        </strong>
+
+                        <p>
+                            بازی با بچه‌ها در بیمارستان‌های مختلف
+                            به همراه آموزش ضمن بازی.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Play Therapy -->
+
+                <div class="activity-item activity-item-coming-soon">
+
+                    <span class="activity-item-icon">
+                        <i class="fas fa-heart"></i>
+                    </span>
+
+                    <div>
+
+                        <strong>
+
+                            بازی درمانی
+
+                            <span class="coming-soon">
+                                به‌زودی فعال می‌شود
+                            </span>
+
+                        </strong>
+
+                        <p>
+                            این فعالیت در حال حاضر فعال نیست،
+                            اما در صورت تمایل می‌توانید علاقه‌مندی
+                            خود را برای فعالیت در این زمینه اعلام کنید.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         Registration Form
+    ========================== -->
+
+    <form
+        method="post"
+        class="volunteer-form"
+    >
+
+        {% csrf_token %}
+
+
+        <!-- =========================
+             Personal Information
+        ========================== -->
+
+        <div class="form-section">
+
+            <div class="form-section-header">
+
+                <div class="form-section-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+
+                <div>
+
+                    <h2>
+                        اطلاعات فردی
+                    </h2>
+
+                    <p>
+                        اطلاعات شخصی خود را با دقت وارد کنید.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <!-- Telegram ID -->
+
+                <div class="form-field">
+
+                    <label for="telegram_id">
+
+                        شناسه تلگرام
+
+                        <span class="optional">
+                            اختیاری
+                        </span>
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="telegram_id"
+                        name="telegram_id"
+                        maxlength="255"
+                        placeholder="شناسه تلگرام خود را وارد کنید"
+                    >
+
+                </div>
+
+
+                <!-- National Code -->
+
+                <div class="form-field">
+
+                    <label for="national_code">
+
+                        کد ملی
+
+                        <span class="optional">
+                            اختیاری
+                        </span>
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="national_code"
+                        name="national_code"
+                        maxlength="10"
+                        placeholder="کد ملی ۱۰ رقمی"
+                    >
+
+                </div>
+
+
+                <!-- Email -->
+
+                <div class="form-field">
+
+                    <label for="email">
+
+                        ایمیل
+
+                        <span class="optional">
+                            اختیاری
+                        </span>
+
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="example@email.com"
+                    >
+
+                </div>
+
+
+                <!-- Birth Date -->
+
+                <div class="form-field">
+
+                    <label for="birth_date">
+
+                        تاریخ تولد
+
+                        <span class="required">
+                            *
+                        </span>
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="birth_date"
+                        name="birth_date"
+                        placeholder="1405/01/01"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Province -->
+
+                <div class="form-field">
+
+                    <label for="province">
+
+                        استان
+
+                        <span class="required">
+                            *
+                        </span>
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="province"
+                        name="province"
+                        maxlength="255"
+                        placeholder="استان محل سکونت"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- City -->
+
+                <div class="form-field">
+
+                    <label for="city">
+
+                        شهر
+
+                        <span class="required">
+                            *
+                        </span>
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="city"
+                        name="city"
+                        maxlength="255"
+                        placeholder="شهر محل سکونت"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             Educational Background
+        ========================== -->
+
+        <div class="form-section">
+
+            <div class="form-section-header">
+
+                <div class="form-section-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+
+                <div>
+
+                    <h2>
+
+                        سوابق و توانمندی آموزشی
+
+                        <span class="required">
+                            *
+                        </span>
+
+                    </h2>
+
+                    <p>
+                        وضعیت تحصیلی و سابقه آموزشی خود را مشخص کنید.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="checkbox-group">
+
+                <!-- Farhangian Education -->
+
+                <label class="checkbox-card">
+
+                    <input
+                        type="checkbox"
+                        name="has_farhangian_education"
+                    >
+
+                    <span class="checkbox-content">
+
+                        <strong>
+                            تحصیلات دانشگاه فرهنگیان
+                        </strong>
+
+                        <small>
+                            دارای سابقه تحصیل در دانشگاه فرهنگیان هستم.
+                        </small>
+
+                    </span>
+
+                </label>
+
+
+                <!-- Teaching Experience -->
+
+                <label class="checkbox-card">
+
+                    <input
+                        type="checkbox"
+                        name="teaching_experience"
+                    >
+
+                    <span class="checkbox-content">
+
+                        <strong>
+                            سابقه تدریس
+                        </strong>
+
+                        <small>
+                            سابقه فعالیت و تدریس آموزشی دارم.
+                        </small>
+
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <!-- Teaching Fields -->
+
+            <div class="form-field full-width">
+
+                <label for="teaching_fields">
+
+                    زمینه‌های تدریس
+
+                    <span class="required">
+                        *
+                    </span>
+
+                </label>
+
+                <textarea
+                    id="teaching_fields"
+                    name="teaching_fields"
+                    rows="4"
+                    placeholder="مثلاً ریاضی، زبان انگلیسی، علوم، هنر و ..."
+                    required
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             Activity Fields
+        ========================== -->
+
+        <div class="form-section">
+
+            <div class="form-section-header">
+
+                <div class="form-section-icon">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+
+                <div>
+
+                    <h2>
+
+                        زمینه‌های فعالیت
+
+                        <span class="required">
+                            *
+                        </span>
+
+                    </h2>
+
+                    <p>
+                        زمینه‌هایی که علاقه‌مند به فعالیت در آن‌ها هستید
+                        را انتخاب کنید.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="checkbox-group">
+
+                <!-- Centers -->
+
+                <label class="checkbox-card">
+
+                    <input
+                        type="checkbox"
+                        name="teach_at_centers"
+                    >
+
+                    <span class="checkbox-content">
+
+                        <strong>
+                            تدریس در مراکز
+                        </strong>
+
+                        <small>
+                            تدریس حضوری در مراکز نگهداری کودکان
+                        </small>
+
+                    </span>
+
+                </label>
+
+
+                <!-- Online -->
+
+                <label class="checkbox-card">
+
+                    <input
+                        type="checkbox"
+                        name="teach_online"
+                    >
+
+                    <span class="checkbox-content">
+
+                        <strong>
+                            تدریس آنلاین
+                        </strong>
+
+                        <small>
+                            تدریس آنلاین برای مددجویان و مراکز نگهداری
+                        </small>
+
+                    </span>
+
+                </label>
+
+
+                <!-- Hospital -->
+
+                <label class="checkbox-card">
+
+                    <input
+                        type="checkbox"
+                        name="teach_at_hospital"
+                    >
+
+                    <span class="checkbox-content">
+
+                        <strong>
+                            تدریس در بیمارستان
+                        </strong>
+
+                        <small>
+                            آموزش به کودکانی که مدت زیادی بستری هستند
+                        </small>
+
+                    </span>
+
+                </label>
+
+
+                <!-- Playing With Children -->
+
+                <label class="checkbox-card">
+
+                    <input
+                        type="checkbox"
+                        name="play_with_children"
+                    >
+
+                    <span class="checkbox-content">
+
+                        <strong>
+                            بازی با کودکان بستری
+                        </strong>
+
+                        <small>
+                            بازی و آموزش ضمن بازی در بیمارستان
+                        </small>
+
+                    </span>
+
+                </label>
+
+
+                <!-- Play Therapy -->
+
+                <label class="checkbox-card checkbox-coming-soon">
+
+                    <input
+                        type="checkbox"
+                        name="play_therapy"
+                    >
+
+                    <span class="checkbox-content">
+
+                        <strong>
+
+                            بازی درمانی
+
+                            <span class="coming-soon">
+                                به‌زودی فعال می‌شود
+                            </span>
+
+                        </strong>
+
+                        <small>
+                            این فعالیت هنوز فعال نشده است،
+                            اما می‌توانید علاقه‌مندی خود را اعلام کنید.
+                        </small>
+
+                    </span>
+
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             Commitment
+        ========================== -->
+
+        <div class="form-section">
+
+            <div class="form-section-header">
+
+                <div class="form-section-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+
+                <div>
+
+                    <h2>
+                        میزان تعهد
+
+                        <span class="required">
+                            *
+                        </span>
+
+                    </h2>
+
+                    <p>
+                        مدت زمانی که می‌توانید به فعالیت داوطلبانه
+                        متعهد باشید را مشخص کنید.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-field">
+
+                <label for="commitment_months">
+
+                    مدت تعهد
+
+                    <span class="required">
+                        *
+                    </span>
+
+                </label>
+
+                <select
+                    id="commitment_months"
+                    name="commitment_months"
+                    required
+                >
+
+                    <option value="">
+                        مدت تعهد خود را انتخاب کنید
+                    </option>
+
+                    {% for month in "123456789012" %}
+
+                        <option value="{{ forloop.counter }}">
+                            {{ forloop.counter }} ماه
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             Submit
+        ========================== -->
+
+        <div class="form-submit">
+
+            <div class="form-submit-info">
+
+                <i class="fas fa-info-circle"></i>
+
+                <span>
+                    لطفاً اطلاعات واردشده را بررسی کرده و سپس فرم را ثبت کنید.
+                </span>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+
+                <span>
+                    ثبت فرم درخواست همکاری
+                </span>
+
+                <i class="fas fa-arrow-left"></i>
+
+            </button>
+
+        </div>
+
+    </form>
+    {% include 'messages.html' %}
+
+
+</section>
+
+{% endblock %}

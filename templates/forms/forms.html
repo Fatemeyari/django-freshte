@@ -3,6 +3,11 @@
 
 
 {% block extra_css %}
+<link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
 
 <link rel="stylesheet" href="{% static 'css/forms/forms.css' %}">
 
@@ -186,7 +191,7 @@
                 <div class="form-card-action">
 
                     <a
-                        href="#"
+                        href="{% url 'forms:forms-volunteer-education' %}"
                         class="form-start-btn"
                     >
 
@@ -209,7 +214,7 @@
 
     </div>
 
-
+    {% include 'messages.html' %}
 </section>
 
 {% endblock %}

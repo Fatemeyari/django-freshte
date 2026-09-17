@@ -1,0 +1,636 @@
+/* =========================
+   Page
+========================= */
+
+.volunteer-page {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+
+/* =========================
+   Page Header
+========================= */
+
+.volunteer-header {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 28px;
+    margin-bottom: 20px;
+
+    box-shadow: var(--shadow);
+}
+
+.volunteer-header-icon {
+    width: 70px;
+    height: 70px;
+    min-width: 70px;
+
+    border-radius: 18px;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+}
+
+.volunteer-eyebrow {
+    display: inline-block;
+
+    color: var(--primary);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    margin-bottom: 5px;
+}
+
+.volunteer-header h1 {
+    margin: 0 0 8px;
+
+    color: var(--text);
+
+    font-size: 28px;
+}
+
+.volunteer-header p {
+    margin: 0;
+
+    color: var(--text-light);
+
+    line-height: 1.9;
+}
+
+
+/* =========================
+   Required Hint
+========================= */
+
+.form-required-hint {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    color: var(--text-light);
+
+    font-size: 12px;
+
+    margin-bottom: 20px;
+}
+
+.required {
+    color: var(--danger);
+
+    font-size: 18px;
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+.optional {
+    color: var(--text-light);
+
+    font-size: 11px;
+    font-weight: 500;
+
+    margin-right: 2px;
+}
+
+
+/* =========================
+   Activity Description
+========================= */
+
+.activity-description {
+    display: flex;
+    gap: 20px;
+
+    background: var(--primary-light);
+
+    border: 1px solid #cfe8d7;
+    border-radius: var(--radius);
+
+    padding: 28px;
+    margin-bottom: 30px;
+}
+
+.activity-description-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+
+    border-radius: 14px;
+
+    background: var(--primary);
+    color: var(--white);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+}
+
+.activity-description-content {
+    flex: 1;
+}
+
+.activity-description-content h2 {
+    margin: 0 0 12px;
+
+    color: var(--text);
+
+    font-size: 21px;
+}
+
+.activity-description-content > p {
+    color: var(--text);
+
+    line-height: 2;
+
+    margin: 0 0 20px;
+}
+
+
+/* =========================
+   Activity List
+========================= */
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    background: var(--white);
+
+    border-radius: 14px;
+
+    padding: 15px;
+}
+
+.activity-item-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+
+    border-radius: 10px;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.activity-item strong {
+    color: var(--text);
+}
+
+.activity-item p {
+    margin: 5px 0 0;
+
+    color: var(--text-light);
+
+    line-height: 1.8;
+}
+
+
+/* =========================
+   Coming Soon
+========================= */
+
+.activity-item-coming-soon {
+    border: 1px dashed var(--border);
+}
+
+.coming-soon {
+    display: inline-block;
+
+    background: #fff3cd;
+    color: #856404;
+
+    border-radius: 20px;
+
+    padding: 3px 9px;
+
+    font-size: 11px;
+
+    margin-right: 6px;
+}
+
+
+/* =========================
+   Form
+========================= */
+
+.volunteer-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 25px;
+}
+
+
+/* =========================
+   Form Section
+========================= */
+
+.form-section {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 30px;
+
+    box-shadow: var(--shadow);
+}
+
+.form-section-header {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.form-section-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+
+    border-radius: 13px;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 19px;
+}
+
+.form-section-header h2 {
+    margin: 0 0 5px;
+
+    font-size: 20px;
+
+    color: var(--text);
+}
+
+.form-section-header p {
+    margin: 0;
+
+    color: var(--text-light);
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   Form Grid
+========================= */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+
+/* =========================
+   Fields
+========================= */
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.form-field.full-width {
+    margin-top: 20px;
+}
+
+.form-field label {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 13px 15px;
+
+    background: #fcfefd;
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(46, 139, 87, 0.1);
+}
+
+.form-field textarea {
+    resize: vertical;
+
+    min-height: 110px;
+
+    line-height: 1.8;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: #a0aaa4;
+}
+
+
+/* =========================
+   Checkbox Group
+========================= */
+
+.checkbox-group {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+}
+
+
+/* =========================
+   Checkbox Card
+========================= */
+
+.checkbox-card {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    padding: 16px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+
+    background: #fcfefd;
+}
+
+.checkbox-card:hover {
+    border-color: var(--primary);
+
+    background: var(--primary-light);
+}
+
+.checkbox-card input {
+    width: 18px;
+    height: 18px;
+
+    margin-top: 2px;
+
+    accent-color: var(--primary);
+
+    cursor: pointer;
+}
+
+.checkbox-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.checkbox-content strong {
+    color: var(--text);
+
+    font-size: 14px;
+}
+
+.checkbox-content small {
+    color: var(--text-light);
+
+    line-height: 1.7;
+}
+
+
+/* =========================
+   Play Therapy
+========================= */
+
+.checkbox-coming-soon {
+    border-style: dashed;
+}
+
+.checkbox-coming-soon .coming-soon {
+    vertical-align: middle;
+}
+
+
+/* =========================
+   Submit
+========================= */
+
+.form-submit {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 22px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    box-shadow: var(--shadow);
+}
+
+.form-submit-info {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    color: var(--text-light);
+
+    font-size: 13px;
+}
+
+.form-submit-info i {
+    color: var(--primary);
+}
+
+.submit-btn {
+    border: none;
+
+    background: var(--primary);
+    color: var(--white);
+
+    border-radius: 12px;
+
+    padding: 14px 22px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    transition: 0.2s ease;
+}
+
+.submit-btn:hover {
+    background: var(--primary-dark);
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 768px) {
+
+    .volunteer-page {
+        margin: 30px auto;
+
+        padding: 0 15px;
+    }
+
+    .volunteer-header {
+        padding: 22px;
+    }
+
+    .volunteer-header h1 {
+        font-size: 23px;
+    }
+
+    .activity-description {
+        padding: 22px;
+    }
+
+    .form-section {
+        padding: 22px;
+    }
+
+    .form-grid,
+    .checkbox-group {
+        grid-template-columns: 1fr;
+    }
+
+    .form-submit {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .submit-btn {
+        justify-content: center;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .volunteer-header {
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+    .volunteer-header-icon {
+        width: 60px;
+        height: 60px;
+
+        min-width: 60px;
+    }
+
+    .activity-description {
+        flex-direction: column;
+    }
+
+    .activity-description-icon {
+        width: 45px;
+    }
+
+    .form-section-header {
+        align-items: flex-start;
+    }
+
+    .form-section {
+        padding: 18px;
+    }
+
+    .activity-item {
+        padding: 13px;
+    }
+
+    .form-submit {
+        padding: 18px;
+    }
+}
