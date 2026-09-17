@@ -1,7 +1,10 @@
 from django.urls import path
 
+from forms import views
 
 app_name = 'forms'
 
 
-urlpatterns = []
+urlpatterns = [
+    path('', views.ListFormView.as_view() , name='forms'),
+]

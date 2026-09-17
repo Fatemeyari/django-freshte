@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/forms/forms.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="forms-page">
+
+
+    <!-- =========================================
+                Page Header
+    ========================================== -->
+
+    <div class="forms-header">
+
+        <div class="forms-header-icon">
+            <i class="fas fa-file-signature"></i>
+        </div>
+
+        <div class="forms-header-content">
+
+            <span class="forms-eyebrow">
+                همکاری با ما
+            </span>
+
+            <h1>
+                فرم‌های همکاری و داوطلبی
+            </h1>
+
+            <p>
+                اگر علاقه‌مند به همکاری با ما هستید، می‌توانید از طریق فرم‌های زیر
+                زمینه فعالیت موردنظر خود را انتخاب کرده و اطلاعات لازم را تکمیل کنید.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+                General Description
+    ========================================== -->
+
+    <div class="forms-intro">
+
+        <div class="forms-intro-icon">
+            <i class="fas fa-hands-helping"></i>
+        </div>
+
+        <div class="forms-intro-content">
+
+            <h2>
+                درباره فعالیت داوطلبانه
+            </h2>
+
+            <p>
+                داوطلبان این تیم می‌توانند با توجه به علاقه، مهارت و توانایی خود
+                در زمینه‌های مختلف آموزشی و حمایتی فعالیت کنند. این همکاری به‌صورت
+                داوطلبانه بوده.
+            </p>
+
+            <p>
+                هدف ما ایجاد فرصتی برای مشارکت افرادی است که علاقه‌مند به آموزش،
+                همراهی و کمک به کودکان و خانواده‌ها هستند و می‌خواهند بخشی از
+                زمان و توانایی خود را در این مسیر به کار بگیرند.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+                Forms Section
+    ========================================== -->
+
+    <div class="forms-section">
+
+
+        <div class="forms-section-title">
+
+            <div>
+
+                <span>
+                    فرم‌های موجود
+                </span>
+
+                <h2>
+                    از کجا می‌خواهید شروع کنید؟
+                </h2>
+
+            </div>
+
+            <span class="forms-count">
+                ۱ فرم
+            </span>
+
+        </div>
+
+
+        <!-- =========================================
+                    Forms List
+        ========================================== -->
+
+        <div class="forms-list">
+
+
+            <!-- Volunteer Education Form -->
+
+            <article class="form-card">
+
+
+                <!-- Icon -->
+
+                <div class="form-card-icon">
+
+                    <i class="fas fa-chalkboard-teacher"></i>
+
+                </div>
+
+
+                <!-- Content -->
+
+                <div class="form-card-content">
+
+
+                    <div class="form-card-heading">
+
+                        <span class="form-category">
+                            داوطلبی
+                        </span>
+
+                        <h3>
+                            ثبت‌نام داوطلبان آموزش
+                        </h3>
+
+                    </div>
+
+
+                    <p class="form-description">
+
+                        اگر علاقه‌مند به آموزش و فعالیت با کودکان هستید،
+                        می‌توانید با تکمیل این فرم به تیم داوطلبان آموزش بپیوندید.
+                        داوطلبان می‌توانند با توجه به توانایی و علاقه خود
+                        در زمینه‌های مختلف آموزشی و حمایتی فعالیت کنند.
+
+                    </p>
+
+
+                    <div class="form-meta">
+
+
+                        <span>
+
+                            <i class="far fa-clock"></i>
+
+                            حداقل ۲ ساعت در هفته
+
+                        </span>
+
+
+                        <span>
+
+                            <i class="fas fa-users"></i>
+
+                            فعالیت تیمی
+
+                        </span>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- Action -->
+
+                <div class="form-card-action">
+
+                    <a
+                        href="#"
+                        class="form-start-btn"
+                    >
+
+                        <span>
+                            تکمیل فرم
+                        </span>
+
+                        <i class="fas fa-arrow-left"></i>
+
+                    </a>
+
+                </div>
+
+
+            </article>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+{% endblock %}
