@@ -43,6 +43,7 @@ class CustomUserManager(BaseUserManager):
 class UserType(models.TextChoices):
     normal="Normal" , _("normal")
     leader="Leader" , _("leader")
+    admin="Admin" , _("admin")
     superuser="superuser" , _("superuser")
 
 
