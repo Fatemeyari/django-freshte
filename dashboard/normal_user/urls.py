@@ -1,11 +1,10 @@
 from django.urls import path
 
-from dashboard.normal_user import views
-from dashboard.normal_user.views import Home
-
+from . import views
 app_name = 'normal'
 
 urlpatterns = [
-    path('home/', Home.as_view(), name='home'),
+    path('home/', views.Home.as_view(), name='home'),
+    path('security-edit/' , views.NormalUserSecurityEditView.as_view() , name='security-edit'),
 
 ]

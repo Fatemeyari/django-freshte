@@ -1,0 +1,411 @@
+/* ========================================
+   Security Page
+======================================== */
+
+.security-page {
+    direction: rtl;
+    width: 100%;
+    min-height: 80vh;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background-color: var(--background, #f5f7fb);
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.security-page *,
+.security-page *::before,
+.security-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   Container
+======================================== */
+
+.security-container {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+
+/* ========================================
+   Security Card
+======================================== */
+
+.security-card {
+    width: 100%;
+    padding: 35px;
+    background-color: var(--white, #ffffff);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+    transition: box-shadow 0.3s ease;
+}
+
+.security-card:hover {
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.09);
+}
+
+
+/* ========================================
+   Header
+======================================== */
+
+.security-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.security-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--primary, #4f46e5);
+    background-color: var(--primary-light, #eef2ff);
+    border-radius: 20px;
+    font-size: 28px;
+}
+
+.security-header h2 {
+    margin: 0 0 12px;
+    color: var(--text, #1f2937);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+.security-header p {
+    max-width: 420px;
+    margin: 0 auto;
+    color: var(--text-light, #6b7280);
+    font-size: 14px;
+    line-height: 2;
+}
+
+
+/* ========================================
+   Form
+======================================== */
+
+.security-card form {
+    width: 100%;
+}
+
+.security-card .form-group {
+    margin-bottom: 23px;
+}
+
+.security-card .form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--text, #374151);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   Input Fields
+======================================== */
+
+.security-card .form-group input {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 16px;
+    border: 1px solid var(--border, #d1d5db);
+    border-radius: 10px;
+    outline: none;
+    background-color: #ffffff;
+    color: var(--text, #1f2937);
+    font-family: inherit;
+    font-size: 14px;
+    direction: rtl;
+    text-align: right;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.security-card .form-group input::placeholder {
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.security-card .form-group input:hover {
+    border-color: #a5b4fc;
+}
+
+.security-card .form-group input:focus {
+    border-color: var(--primary, #4f46e5);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.10);
+}
+
+
+/* ========================================
+   Field Errors
+======================================== */
+
+.security-card .form-error {
+    display: block;
+    margin-top: 9px;
+    padding: 9px 12px;
+    color: #b91c1c;
+    background-color: #fef2f2;
+    border-right: 3px solid #dc2626;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+/* ========================================
+   General Form Errors
+======================================== */
+
+.security-card .form-errors {
+    margin: 0 0 20px;
+    padding: 12px 15px;
+    color: #991b1b;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.security-card .form-errors p {
+    margin: 0;
+}
+
+.security-card .form-errors p + p {
+    margin-top: 8px;
+}
+
+
+/* ========================================
+   Django Success & Error Messages
+======================================== */
+
+.security-page .messages-container {
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.security-page .alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+    animation: messageFadeIn 0.35s ease;
+}
+
+.security-page .alert i {
+    margin-top: 5px;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+/* Success Message */
+.security-page .alert-success {
+    color: #166534;
+    background-color: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+/* Error Message */
+.security-page .alert-error {
+    color: #991b1b;
+    background-color: #fef2f2;
+    border-color: #fecaca;
+}
+
+/* Warning Message */
+.security-page .alert-warning {
+    color: #92400e;
+    background-color: #fffbeb;
+    border-color: #fde68a;
+}
+
+/* Info Message */
+.security-page .alert-info {
+    color: #1e40af;
+    background-color: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+@keyframes messageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   Change Password Button
+======================================== */
+
+.security-card .change-password-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 10px;
+    padding: 13px 20px;
+    color: #ffffff;
+    background-color: var(--primary, #4f46e5);
+    border: 1px solid var(--primary, #4f46e5);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.security-card .change-password-btn:hover {
+    background-color: var(--primary-dark, #4338ca);
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.20);
+    transform: translateY(-2px);
+}
+
+.security-card .change-password-btn:active {
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   Back Button
+======================================== */
+
+.security-card .back-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 14px;
+    padding: 12px 18px;
+    color: var(--text-light, #6b7280);
+    background-color: #f9fafb;
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.security-card .back-btn:hover {
+    color: var(--primary, #4f46e5);
+    background-color: var(--primary-light, #eef2ff);
+    border-color: #c7d2fe;
+}
+
+
+/* ========================================
+   Responsive - Tablet
+======================================== */
+
+@media (max-width: 768px) {
+    .security-page {
+        min-height: auto;
+        padding: 30px 16px;
+    }
+
+    .security-container {
+        max-width: 540px;
+    }
+
+    .security-card {
+        padding: 28px 24px;
+        border-radius: 15px;
+    }
+
+    .security-header h2 {
+        font-size: 23px;
+    }
+}
+
+
+/* ========================================
+   Responsive - Mobile
+======================================== */
+
+@media (max-width: 480px) {
+    .security-page {
+        padding: 20px 12px;
+    }
+
+    .security-card {
+        padding: 24px 17px;
+        border-radius: 13px;
+    }
+
+    .security-icon {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 14px;
+        border-radius: 17px;
+        font-size: 24px;
+    }
+
+    .security-header {
+        margin-bottom: 25px;
+    }
+
+    .security-header h2 {
+        font-size: 21px;
+    }
+
+    .security-header p {
+        font-size: 13px;
+    }
+
+    .security-card .form-group {
+        margin-bottom: 20px;
+    }
+
+    .security-card .form-group input {
+        min-height: 49px;
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .security-card .change-password-btn {
+        min-height: 49px;
+        font-size: 13px;
+    }
+
+    .security-card .back-btn {
+        min-height: 46px;
+        font-size: 12px;
+    }
+
+    .security-page .alert {
+        padding: 11px 12px;
+        font-size: 12px;
+    }
+}
