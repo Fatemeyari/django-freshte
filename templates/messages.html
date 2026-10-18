@@ -1,47 +1,53 @@
 {% if messages %}
     {% for message in messages %}
-      <script>
-        Toastify({
-            text:`{{ message|safe }}`,
-            className: `{{ message.tags }}`,
-            style: {
-              background: "blue",
-            }
-          }).showToast();
-      </script>
-    {% endfor %}
-  {% endif %}
-
-  {% if form.errors %}
-    <div class="alert alert-error">
-      <ul>
-        {% for field in form %}
-          {% if field.errors %}
-            {% for error in field.errors %}
-
-              <script>
-                Toastify({
-                    text:`{{ error|escape }}`,
-                    className: `error`,
-                    style: {
-                      background: "red",
-                    }
-                  }).showToast();
-              </script>
-            {% endfor %}
-          {% endif %}
-        {% endfor %}
-      </ul>
-      {% if form.non_field_errors %}
         <script>
             Toastify({
-                text:`{{ form.non_field_errors.as_text }}`,
-                className: `error`,
+                text: "{{ message|escapejs }}",
+                className: "{{ message.tags|escapejs }}",
+                duration: 4000,
+                gravity: "top",
+                position: "left",
+                close: true,
                 style: {
-                  background: "red",
+                    background: "{% if 'success' in message.tags %}#16a34a{% elif 'error' in message.tags %}#dc2626{% else %}#2563eb{% endif %}",
                 }
-              }).showToast();
-          </script>
-      {% endif %}
-    </div>
-  {% endif %}
+            }).showToast();
+        </script>
+    {% endfor %}
+{% endif %}
+
+{% if form.errors %}
+    {% for field in form %}
+        {% for error in field.errors %}
+            <script>
+                Toastify({
+                    text: "{{ error|escapejs }}",
+                    className: "error",
+                    duration: 4000,
+                    gravity: "top",
+                    position: "left",
+                    close: true,
+                    style: {
+                        background: "#dc2626",
+                    }
+                }).showToast();
+            </script>
+        {% endfor %}
+    {% endfor %}
+
+    {% for error in form.non_field_errors %}
+        <script>
+            Toastify({
+                text: "{{ error|escapejs }}",
+                className: "error",
+                duration: 4000,
+                gravity: "top",
+                position: "left",
+                close: true,
+                style: {
+                    background: "#dc2626",
+                }
+            }).showToast();
+        </script>
+    {% endfor %}
+{% endif %}

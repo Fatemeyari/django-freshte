@@ -18,7 +18,6 @@
         {% endblock %}
     </title>
 
-
     <!-- Google Fonts -->
 
     <link
@@ -37,7 +36,6 @@
         rel="stylesheet"
     >
 
-
     <!-- Font Awesome -->
 
     <link
@@ -45,6 +43,12 @@
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     >
 
+    <!-- Toastify CSS -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    >
 
     <!-- Base CSS -->
 
@@ -53,7 +57,6 @@
         href="{% static 'css/base.css' %}"
     >
 
-
     <!-- Page Specific CSS -->
 
     {% block extra_css %}
@@ -61,16 +64,13 @@
 
 </head>
 
-
 <body>
-
 
     <!-- ==================== HEADER ==================== -->
 
     <header class="site-header">
 
         <div class="header-container">
-
 
             <!-- Logo -->
 
@@ -80,11 +80,8 @@
             >
 
                 <div class="logo-icon">
-
                     <i class="fa-solid fa-hands-holding-child"></i>
-
                 </div>
-
 
                 <div class="logo-content">
 
@@ -100,11 +97,9 @@
 
             </a>
 
-
             <!-- Navigation -->
 
             <nav class="site-nav">
-
 
                 <a
                     href="{% url 'website:home' %}"
@@ -119,7 +114,6 @@
 
                 </a>
 
-
                 <a
                     href="{% url 'website:about-us' %}"
                     class="nav-item"
@@ -132,7 +126,6 @@
                     </span>
 
                 </a>
-
 
                 <a
                     href="{% url 'forms:forms' %}"
@@ -147,7 +140,6 @@
 
                 </a>
 
-
                 <a
                     href="{% url 'website:contact-us' %}"
                     class="nav-item"
@@ -161,17 +153,13 @@
 
                 </a>
 
-
             </nav>
-
 
             <!-- Header Actions -->
 
             <div class="header-actions">
 
-
                 {% if user.is_authenticated %}
-
 
                     <!-- Profile -->
 
@@ -185,7 +173,6 @@
                         <i class="fa-regular fa-user"></i>
 
                     </a>
-
 
                     <!-- Logout -->
 
@@ -210,9 +197,7 @@
 
                     </form>
 
-
                 {% else %}
-
 
                     <!-- Login -->
 
@@ -227,17 +212,13 @@
 
                     </a>
 
-
                 {% endif %}
 
-
             </div>
-
 
         </div>
 
     </header>
-
 
     <!-- ==================== MAIN ==================== -->
 
@@ -248,28 +229,21 @@
 
     </main>
 
-
     <!-- ==================== FOOTER ==================== -->
 
     <footer class="site-footer">
 
         <div class="footer-container">
 
-
             <!-- Footer Brand -->
 
             <div class="footer-brand">
 
-
                 <div class="footer-logo">
 
-
                     <div class="footer-logo-icon">
-
                         <i class="fa-solid fa-hands-holding-child"></i>
-
                     </div>
-
 
                     <div>
 
@@ -283,9 +257,7 @@
 
                     </div>
 
-
                 </div>
-
 
                 <p>
 
@@ -295,57 +267,42 @@
 
                 </p>
 
-
                 <!-- Social Media -->
 
                 <div class="footer-social">
-
 
                     <a
                         href="#"
                         aria-label="Instagram"
                     >
-
                         <i class="fa-brands fa-instagram"></i>
-
                     </a>
-
 
                     <a
                         href="#"
                         aria-label="Telegram"
                     >
-
                         <i class="fa-brands fa-telegram"></i>
-
                     </a>
-
 
                     <a
                         href="#"
                         aria-label="WhatsApp"
                     >
-
                         <i class="fa-brands fa-whatsapp"></i>
-
                     </a>
-
 
                 </div>
 
-
             </div>
-
 
             <!-- Sitemap -->
 
             <div class="footer-column">
 
-
                 <h3>
                     نقشه سایت
                 </h3>
-
 
                 <a href="{% url 'website:home' %}">
                     خانه
@@ -363,27 +320,21 @@
                     تماس با ما
                 </a>
 
-
             </div>
-
 
             <!-- Contact -->
 
             <div class="footer-column">
 
-
                 <h3>
                     ارتباط با ما
                 </h3>
-
 
                 <!-- Organization Phone -->
 
                 <div class="footer-contact">
 
-
                     <i class="fa-solid fa-phone"></i>
-
 
                     <div>
 
@@ -397,17 +348,13 @@
 
                     </div>
 
-
                 </div>
-
 
                 <!-- HR Phone -->
 
                 <div class="footer-contact">
 
-
                     <i class="fa-solid fa-user-tie"></i>
-
 
                     <div>
 
@@ -421,29 +368,21 @@
 
                     </div>
 
-
                 </div>
-
 
                 <!-- Working Hours -->
 
                 <div class="footer-working-hours">
 
-
                     <div class="working-hours-icon">
-
                         <i class="fa-regular fa-clock"></i>
-
                     </div>
 
-
                     <div class="working-hours-content">
-
 
                         <span class="working-hours-title">
                             ساعت پاسخ‌گویی
                         </span>
-
 
                         <div class="working-hours-time">
 
@@ -457,31 +396,23 @@
 
                         </div>
 
-
                     </div>
-
 
                 </div>
 
-
             </div>
-
 
             <!-- Address -->
 
             <div class="footer-column">
 
-
                 <h3>
                     آدرس مجموعه
                 </h3>
 
-
                 <div class="footer-address">
 
-
                     <i class="fa-solid fa-location-dot"></i>
-
 
                     <p>
 
@@ -492,17 +423,13 @@
 
                     </p>
 
-
                 </div>
-
 
                 <!-- Footer Quote -->
 
                 <div class="footer-quote">
 
-
                     <i class="fa-solid fa-heart"></i>
-
 
                     <p>
 
@@ -511,23 +438,17 @@
 
                     </p>
 
-
                 </div>
-
 
             </div>
 
-
         </div>
-
 
         <!-- Footer Bottom -->
 
         <div class="footer-bottom">
 
-
             <div class="footer-bottom-container">
-
 
                 <p>
 
@@ -535,24 +456,24 @@
                     | تمامی حقوق محفوظ است.
 
                 </p>
+
                 <p>
                     مؤسسه خیریه کودکان فرشته ایرانیان · شماره ثبت ۴۰۵۸۹
                 </p>
 
-
             </div>
-
 
         </div>
 
-
     </footer>
 
+    <!-- ==================== TOASTIFY JS ==================== -->
 
-    <!-- Django Messages -->
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+    <!-- ==================== DJANGO MESSAGES ==================== -->
 
     {% include 'messages.html' %}
-
 
 </body>
 
