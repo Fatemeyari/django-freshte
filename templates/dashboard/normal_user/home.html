@@ -1,0 +1,270 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    پنل کاربری
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet"
+          href="{% static 'css/dashboard/normal_user/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+
+    <!-- Sidebar -->
+
+    <aside class="dashboard-sidebar">
+
+        <div class="sidebar-brand">
+            <div class="sidebar-brand-icon">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+
+            <div class="sidebar-brand-text">
+                <h2>پنل کاربری</h2>
+                <span>حساب کاربری شما</span>
+            </div>
+        </div>
+
+        <!-- User Profile -->
+
+        <div class="sidebar-user">
+
+            <div class="sidebar-user-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="sidebar-user-info">
+                <h3>
+                    {% if request.user.get_fullname %}
+                        {{ request.user.get_fullname }}
+                    {% else %}
+                        {{ request.user.phone_number }}
+                    {% endif %}
+                </h3>
+
+                <span>کاربر سایت</span>
+            </div>
+
+        </div>
+
+        <!-- Navigation -->
+
+        <nav class="sidebar-navigation">
+
+            <div class="sidebar-group">
+
+                <span class="sidebar-group-title">امنیت</span>
+
+                <a href="#" class="sidebar-link">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>تغییر رمز عبور</span>
+                    <i class="fa-solid fa-chevron-left sidebar-arrow"></i>
+                </a>
+
+            </div>
+
+            <div class="sidebar-group">
+
+                <span class="sidebar-group-title">اطلاعات</span>
+
+                <a href="#" class="sidebar-link">
+                    <i class="fa-solid fa-user-pen"></i>
+                    <span>اطلاعات فردی</span>
+                    <i class="fa-solid fa-chevron-left sidebar-arrow"></i>
+                </a>
+
+            </div>
+
+            <div class="sidebar-group">
+
+                <span class="sidebar-group-title">بازخورد</span>
+
+                <a href="#" class="sidebar-link">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>نتیجه مصاحبه</span>
+                    <i class="fa-solid fa-chevron-left sidebar-arrow"></i>
+                </a>
+
+            </div>
+
+        </nav>
+
+        <!-- Sidebar Footer -->
+
+        <div class="sidebar-footer">
+
+            <div class="sidebar-footer-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <div class="sidebar-footer-text">
+                <strong>حساب کاربری شما</strong>
+                <span>اطلاعاتت رو مدیریت کن</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="dashboard-main">
+
+        <!-- Topbar -->
+
+        <header class="dashboard-topbar">
+
+            <div class="topbar-breadcrumb">
+                <span>پنل کاربری</span>
+                <i class="fa-solid fa-chevron-left"></i>
+                <strong>داشبورد</strong>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="topbar-user-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="topbar-user-text">
+                    <span>حساب کاربری</span>
+                    <strong>{{ request.user.get_fullname }}</strong>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Dashboard Content -->
+
+        <div class="dashboard-content">
+
+            <!-- Welcome -->
+
+            <section class="dashboard-welcome">
+
+                <div class="welcome-content">
+
+                    <span class="welcome-eyebrow">
+                        پنل اختصاصی شما
+                    </span>
+
+                    <h1>
+                        خوش اومدی،
+
+                        {% if request.user.first_name %}
+                            {{ request.user.first_name }}
+                        {% else %}
+                            {{ request.user.phone_number }}
+                        {% endif %}
+
+                        عزیز!
+                    </h1>
+
+                    <p>
+                        از اینجا می‌تونی اطلاعات فردی، تنظیمات امنیتی
+                        و نتایج مصاحبه‌هات رو مدیریت کنی.
+                    </p>
+
+                </div>
+
+                <div class="welcome-illustration">
+                    <div class="welcome-circle">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Account Information -->
+
+            <section class="dashboard-account">
+
+                <div class="account-heading">
+
+                    <div class="account-heading-icon">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+
+                    <div>
+                        <h2>حساب کاربری شما</h2>
+                        <p>اطلاعات پایه حساب کاربری</p>
+                    </div>
+
+                </div>
+
+                <div class="account-details">
+
+                    <!-- Username -->
+
+                    <div class="account-detail-item">
+
+                        <span class="account-detail-label">
+                            نام کاربری
+                        </span>
+
+                        <strong>
+                            {{ request.user.first_name }}
+                        </strong>
+
+                    </div>
+
+                    <!-- Full Name -->
+
+                    <div class="account-detail-item">
+
+                        <span class="account-detail-label">
+                             نام خانوادگی
+                        </span>
+
+                        <strong>
+                            {% if request.user.last_name %}
+                                {{ request.user.last_name }}
+                            {% else %}
+                                ثبت نشده
+                            {% endif %}
+                        </strong>
+
+                    </div>
+
+                    <!-- Email -->
+
+                    <div class="account-detail-item">
+
+                        <span class="account-detail-label">
+                            ایمیل
+                        </span>
+
+                        <strong>
+                            {% if request.user.email %}
+                                {{ request.user.email }}
+                            {% else %}
+                                ثبت نشده
+                            {% endif %}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Footer -->
+
+            <footer class="dashboard-footer">
+                <span>پنل کاربری</span>
+                <span class="footer-separator"></span>
+                <span>مدیریت آسان حساب کاربری</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}
