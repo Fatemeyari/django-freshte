@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+ویرایش پروفایل
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard/normal_user/profile_edit.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="profile-edit-page" dir="rtl">
+
+    <div class="profile-edit-container">
+
+        <!-- عنوان صفحه -->
+        <div class="page-header">
+            <div class="page-header-icon">
+                <i class="fa-solid fa-user-pen"></i>
+            </div>
+
+            <div>
+                <h1>ویرایش پروفایل</h1>
+                <p>اطلاعات حساب کاربری خود را مدیریت کنید.</p>
+            </div>
+        </div>
+
+        <form method="post" class="profile-edit-form">
+            {% csrf_token %}
+
+            <!-- فرم اطلاعات کاربر -->
+            <section class="profile-card">
+
+                <div class="card-header">
+                    <div class="card-header-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h2>اطلاعات کاربری</h2>
+                        <p>اطلاعات اصلی حساب کاربری شما</p>
+                    </div>
+                </div>
+
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-grid">
+
+                    {% for field in form %}
+                        <div class="form-group {% if field.name == 'phone_number' %}disabled-field{% endif %}">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+
+                                {% if field.field.required %}
+                                    <span class="required-star">*</span>
+                                {% endif %}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <small class="help-text">
+                                    {{ field.help_text }}
+                                </small>
+                            {% endif %}
+
+                            {% if field.errors %}
+                                <div class="field-error">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- فرم اطلاعات پروفایل -->
+            <section class="profile-card">
+
+                <div class="card-header">
+                    <div class="card-header-icon profile-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div>
+                        <h2>اطلاعات پروفایل</h2>
+                        <p>اطلاعات محل سکونت خود را تکمیل کنید.</p>
+                    </div>
+                </div>
+
+                {% if form2.non_field_errors %}
+                    <div class="form-errors">
+                        {{ form2.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-grid">
+
+                    {% for field in form2 %}
+                        <div class="form-group {% if field.name == 'address' %}full-width{% endif %}">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+
+                                {% if field.field.required %}
+                                    <span class="required-star">*</span>
+                                {% endif %}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <small class="help-text">
+                                    {{ field.help_text }}
+                                </small>
+                            {% endif %}
+
+                            {% if field.errors %}
+                                <div class="field-error">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- دکمه‌های پایین صفحه -->
+            <div class="form-actions">
+
+                <a href="{% url 'dashboard:home' %}" class="btn-cancel">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    بازگشت
+                </a>
+
+                <button type="submit" class="btn-save">
+                    <i class="fa-solid fa-check"></i>
+                    ذخیره تغییرات
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
