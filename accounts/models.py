@@ -30,7 +30,7 @@ class CustomUserManager(BaseUserManager):
         extra_fields.setdefault("is_superuser", True)
         extra_fields.setdefault("is_active", True)
         extra_fields.setdefault("is_verified", True)
-        extra_fields.setdefault("type" , UserType.superuser)
+        extra_fields.setdefault("type" , UserType.admin.value)
 
         if extra_fields.get("is_staff") is not True:
             raise ValueError("Superuser must have 'is_staff=True'")
@@ -82,6 +82,9 @@ class UserModel(AbstractBaseUser , PermissionsMixin):
 
     def __str__(self):
         return self.phone_number
+
+    def get_fullname(self):
+        return f'{self.first_name} {self.last_name}'
 
 
 class ProfileModel(models.Model):
