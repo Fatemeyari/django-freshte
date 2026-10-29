@@ -1,5 +1,8 @@
 from django.contrib.auth.forms import PasswordChangeForm
 from django.utils.translation import gettext_lazy as _
+from django import forms
+
+from accounts.models import UserModel,ProfileModel
 
 class AdminSecurityEditForm(PasswordChangeForm):
     error_messages = {
@@ -12,4 +15,36 @@ class AdminSecurityEditForm(PasswordChangeForm):
 
         )
     }
+
+class AdminProfileEditForm1(forms.ModelForm):
+    phone_number = forms.CharField(disabled=True)
+    class Meta:
+        model=UserModel
+        fields=['first_name','last_name','phone_number','email','national_code','educational_degree','telegram_id',
+                'field_of_study','job','contact_source']
+
+        labels = {
+            'first_name': 'نام',
+            'last_name': 'نام خانوادگی',
+            'phone_number':'شماره تلفن ',
+            'email': 'آدرس ایمیل',
+            'national_code': 'کد ملی',
+            'educational_degree': 'مدرک تحصیلی',
+            'telegram_id': 'شناسه تلگرام',
+            'field_of_study': 'رشته تحصیلی',
+            'job': 'شغل',
+            'contact_source': 'نحوه آشنایی',
+        }
+
+class AdminProfileEditForm2(forms.ModelForm):
+    class Meta:
+        model=ProfileModel
+        fields=['city','province','address','postal_code']
+
+        labels = {
+            'city': 'شهر',
+            'province': 'استان',
+            'address': 'آدرس محل سکونت',
+            'postal_code': 'کد پستی',
+        }
 
