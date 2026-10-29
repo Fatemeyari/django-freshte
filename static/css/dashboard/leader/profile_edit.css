@@ -1,0 +1,426 @@
+/* ========================================
+   Profile Edit - Dashboard Theme
+   Green & White | RTL | Responsive
+======================================== */
+
+.profile-edit-page {
+    direction: rtl;
+    width: 100%;
+    min-height: 80vh;
+    padding: 30px 20px 50px;
+    color: var(--text);
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.profile-edit-page * {
+    box-sizing: border-box;
+}
+
+.profile-edit-container {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   Page Header
+======================================== */
+
+.profile-edit-page .page-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.profile-edit-page .page-header-icon {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 23px;
+}
+
+.profile-edit-page .page-header h1 {
+    margin: 0 0 7px;
+    color: var(--text);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.profile-edit-page .page-header p {
+    margin: 0;
+    color: var(--text-light);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* ========================================
+   Form Layout
+======================================== */
+
+.profile-edit-page .profile-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ========================================
+   Cards
+======================================== */
+
+.profile-edit-page .profile-card {
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.25s ease;
+}
+
+.profile-edit-page .profile-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.profile-edit-page .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-edit-page .card-header-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 19px;
+}
+
+.profile-edit-page .card-header h2 {
+    margin: 0 0 6px;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.profile-edit-page .card-header p {
+    margin: 0;
+    color: var(--text-light);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   Form Grid
+======================================== */
+
+.profile-edit-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.profile-edit-page .form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.profile-edit-page .form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+/* ========================================
+   Labels
+======================================== */
+
+.profile-edit-page .form-group label {
+    margin-bottom: 9px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profile-edit-page .required-star {
+    margin-right: 3px;
+    color: #d9534f;
+}
+
+/* ========================================
+   Inputs
+======================================== */
+
+.profile-edit-page .form-group input,
+.profile-edit-page .form-group select,
+.profile-edit-page .form-group textarea {
+    width: 100%;
+    max-width: 100%;
+    min-height: 46px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 0.7);
+    outline: none;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.profile-edit-page .form-group textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.9;
+}
+
+.profile-edit-page .form-group input:hover,
+.profile-edit-page .form-group select:hover,
+.profile-edit-page .form-group textarea:hover {
+    border-color: var(--primary);
+}
+
+.profile-edit-page .form-group input:focus,
+.profile-edit-page .form-group select:focus,
+.profile-edit-page .form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+/* Disabled fields */
+
+.profile-edit-page .form-group input:disabled,
+.profile-edit-page .form-group input[readonly] {
+    background: #f4f6f5;
+    color: var(--text-light);
+    border-color: var(--border);
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+/* Help text */
+
+.profile-edit-page .help-text {
+    margin-top: 7px;
+    color: var(--text-light);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   Validation Errors
+======================================== */
+
+.profile-edit-page .field-error {
+    margin-top: 7px;
+    color: #c0392b;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.profile-edit-page .field-error ul,
+.profile-edit-page .form-errors ul {
+    margin: 0;
+    padding-right: 18px;
+}
+
+.profile-edit-page .form-errors {
+    margin-bottom: 22px;
+    padding: 13px 16px;
+    border: 1px solid #f1c6c2;
+    border-radius: 10px;
+    background: #fff5f4;
+    color: #b9382f;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* ========================================
+   Action Buttons
+======================================== */
+
+.profile-edit-page .form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-top: 2px;
+}
+
+.profile-edit-page .btn-save,
+.profile-edit-page .btn-cancel {
+    min-height: 46px;
+    padding: 12px 23px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: calc(var(--radius) * 0.7);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Save button */
+
+.profile-edit-page .btn-save {
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.profile-edit-page .btn-save:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: var(--white);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+/* Cancel button */
+
+.profile-edit-page .btn-cancel {
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--text);
+}
+
+.profile-edit-page .btn-cancel:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Prevent default link/button colors */
+
+.profile-edit-page .btn-save:focus-visible,
+.profile-edit-page .btn-cancel:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   Responsive - Tablet
+======================================== */
+
+@media (max-width: 768px) {
+    .profile-edit-page {
+        padding: 24px 16px 40px;
+    }
+
+    .profile-edit-page .profile-card {
+        padding: 22px;
+    }
+
+    .profile-edit-page .page-header h1 {
+        font-size: 21px;
+    }
+
+    .profile-edit-page .form-grid {
+        gap: 20px 16px;
+    }
+}
+
+/* ========================================
+   Responsive - Mobile
+======================================== */
+
+@media (max-width: 480px) {
+    .profile-edit-page {
+        padding: 20px 12px 32px;
+    }
+
+    .profile-edit-page .page-header {
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .profile-edit-page .page-header-icon {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        font-size: 20px;
+    }
+
+    .profile-edit-page .page-header h1 {
+        font-size: 19px;
+    }
+
+    .profile-edit-page .page-header p {
+        font-size: 12px;
+    }
+
+    .profile-edit-page .profile-edit-form {
+        gap: 18px;
+    }
+
+    .profile-edit-page .profile-card {
+        padding: 18px 15px;
+        border-radius: var(--radius);
+    }
+
+    .profile-edit-page .card-header {
+        gap: 11px;
+        padding-bottom: 17px;
+        margin-bottom: 20px;
+    }
+
+    .profile-edit-page .card-header-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        font-size: 17px;
+    }
+
+    .profile-edit-page .card-header h2 {
+        font-size: 15px;
+    }
+
+    .profile-edit-page .card-header p {
+        font-size: 12px;
+    }
+
+    .profile-edit-page .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .profile-edit-page .form-group.full-width {
+        grid-column: auto;
+    }
+
+    .profile-edit-page .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .profile-edit-page .btn-save,
+    .profile-edit-page .btn-cancel {
+        width: 100%;
+    }
+}
