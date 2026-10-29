@@ -64,3 +64,28 @@ class TeachingReportModel(models.Model):
 
     def __str__(self):
         return self.user.phone_number
+
+
+class InterviewFeedbackModel(models.Model):
+    user=models.ForeignKey('accounts.UserModel', on_delete=models.CASCADE, related_name='interview_feedbacks')
+    leader=models.ForeignKey('accounts.UserModel', on_delete=models.PROTECT,related_name='conducted_interview_feedbacks')
+    interested_in_center_teaching=models.BooleanField(default=False)
+    interested_in_online_teaching=models.BooleanField(default=False)
+    interested_in_hospital_teaching=models.BooleanField(default=False)
+    interested_in_play_based_activities=models.BooleanField(default=False)
+    interested_in_play_therapy=models.BooleanField(default=False)
+    is_qualified_for_education_team=models.BooleanField(default=False)
+    needs_charity_psychologist_consultation=models.BooleanField(default=False)
+    notes=models.TextField(null=True, blank=True)
+    interview_date=models.DateField()
+    created_time = models.DateTimeField(auto_now_add=True)
+    updated_time = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-interview_date']
+        verbose_name = 'Interview Feedback'
+        verbose_name_plural = 'Interview Feedbacks'
+
+    def __str__(self):
+        return self.user.phone_number
+
