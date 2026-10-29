@@ -5,5 +5,6 @@ app_name = 'leader'
 
 urlpatterns = [
     path('home/', views.Home.as_view(), name='home'),
+    path('security-edit/', views.LeaderSecurityEditView.as_view(), name='security-edit'),
 
 ]
