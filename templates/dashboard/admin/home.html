@@ -1,0 +1,360 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    پنل ادمین
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet"
+          href="{% static 'css/dashboard/leader/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+
+        <!-- Brand -->
+        <div class="sidebar-brand">
+
+            <div class="sidebar-brand-icon">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+
+            <div class="sidebar-brand-text">
+                <h2>پنل ادمین</h2>
+                <span>مدیریت سامانه</span>
+            </div>
+
+        </div>
+
+        <!-- User Profile -->
+        <div class="sidebar-user">
+
+            <div class="sidebar-user-avatar">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div class="sidebar-user-info">
+
+                <h3>
+                    {% if request.user.get_fullname %}
+                        {{ request.user.get_fullname }}
+                    {% else %}
+                        {{ request.user.phone_number }}
+                    {% endif %}
+                </h3>
+
+                <span>مدیر سامانه</span>
+
+            </div>
+
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-navigation">
+
+            <!-- Users -->
+            <div class="sidebar-group">
+
+                <span class="sidebar-group-title">
+                    مدیریت کاربران
+                </span>
+
+                <a href="#"
+                   class="sidebar-link">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>مشاهده داوطلبان</span>
+
+                    <i class="fa-solid fa-chevron-left sidebar-arrow"></i>
+
+                </a>
+
+            </div>
+
+            <!-- Security -->
+            <div class="sidebar-group">
+
+                <span class="sidebar-group-title">
+                    امنیت
+                </span>
+
+                <a href="#"
+                   class="sidebar-link">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <span>تغییر رمز عبور</span>
+
+                    <i class="fa-solid fa-chevron-left sidebar-arrow"></i>
+
+                </a>
+
+            </div>
+
+            <!-- Profile -->
+            <div class="sidebar-group">
+
+                <span class="sidebar-group-title">
+                    اطلاعات حساب
+                </span>
+
+                <a href="#"
+                   class="sidebar-link">
+
+                    <i class="fa-solid fa-user-pen"></i>
+
+                    <span>اطلاعات فردی</span>
+
+                    <i class="fa-solid fa-chevron-left sidebar-arrow"></i>
+
+                </a>
+
+            </div>
+
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+
+            <div class="sidebar-footer-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <div class="sidebar-footer-text">
+
+                <strong>پنل مدیریت سامانه</strong>
+
+                <span>مدیریت داوطلبان و اطلاعات حساب</span>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Topbar -->
+        <header class="dashboard-topbar">
+
+            <div class="topbar-breadcrumb">
+
+                <span>پنل ادمین</span>
+
+                <i class="fa-solid fa-chevron-left"></i>
+
+                <strong>داشبورد</strong>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="topbar-user-icon">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div class="topbar-user-text">
+
+                    <span>حساب کاربری</span>
+
+                    <strong>
+                        {% if request.user.get_fullname %}
+                            {{ request.user.get_fullname }}
+                        {% else %}
+                            {{ request.user.phone_number }}
+                        {% endif %}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+
+            <!-- Welcome -->
+            <section class="dashboard-welcome">
+
+                <div class="welcome-content">
+
+                    <span class="welcome-eyebrow">
+                        پنل اختصاصی ادمین
+                    </span>
+
+                    <h1>
+
+                        خوش اومدی،
+
+                        {% if request.user.first_name %}
+                            {{ request.user.first_name }}
+                        {% else %}
+                            {{ request.user.phone_number }}
+                        {% endif %}
+
+                        عزیز!
+
+                    </h1>
+
+                    <p>
+                        از اینجا می‌تونی به بخش‌های مدیریتی سامانه
+                        دسترسی داشته باشی، داوطلبان رو
+                        مدیریت کنی و اطلاعات حساب کاربری خودت رو ببینی.
+                    </p>
+
+                </div>
+
+                <div class="welcome-illustration">
+
+                    <div class="welcome-circle">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Users Management Card -->
+            <section class="dashboard-account">
+
+                <div class="account-heading">
+
+                    <div class="account-heading-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <div>
+
+                        <h2>مدیریت داوطلبان</h2>
+
+                        <p>
+                            دسترسی به فهرست داوطلبان سامانه
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Account Information -->
+            <section class="dashboard-account">
+
+                <div class="account-heading">
+
+                    <div class="account-heading-icon">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+
+                    <div>
+
+                        <h2>اطلاعات حساب کاربری</h2>
+
+                        <p>
+                            اطلاعات پایه حساب کاربری شما
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="account-details">
+
+                    <!-- First Name -->
+                    <div class="account-detail-item">
+
+                        <span class="account-detail-label">
+                            نام
+                        </span>
+
+                        <strong>
+                            {% if request.user.first_name %}
+                                {{ request.user.first_name }}
+                            {% else %}
+                                ثبت نشده
+                            {% endif %}
+                        </strong>
+
+                    </div>
+
+                    <!-- Last Name -->
+                    <div class="account-detail-item">
+
+                        <span class="account-detail-label">
+                            نام خانوادگی
+                        </span>
+
+                        <strong>
+                            {% if request.user.last_name %}
+                                {{ request.user.last_name }}
+                            {% else %}
+                                ثبت نشده
+                            {% endif %}
+                        </strong>
+
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="account-detail-item">
+
+                        <span class="account-detail-label">
+                            شماره تلفن
+                        </span>
+
+                        <strong>
+                            {% if request.user.phone_number %}
+                                {{ request.user.phone_number }}
+                            {% else %}
+                                ثبت نشده
+                            {% endif %}
+                        </strong>
+
+                    </div>
+
+                    <!-- Email -->
+                    <div class="account-detail-item">
+
+                        <span class="account-detail-label">
+                            ایمیل
+                        </span>
+
+                        <strong>
+                            {% if request.user.email %}
+                                {{ request.user.email }}
+                            {% else %}
+                                ثبت نشده
+                            {% endif %}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Footer -->
+            <footer class="dashboard-footer">
+
+                <span>پنل ادمین</span>
+
+                <span class="footer-separator"></span>
+
+                <span>مدیریت سامانه</span>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}
