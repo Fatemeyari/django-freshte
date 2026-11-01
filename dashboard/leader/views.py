@@ -1,5 +1,4 @@
-from django.contrib.auth.models import User
-from django.views.generic import TemplateView , UpdateView , ListView
+from django.views.generic import TemplateView , UpdateView , ListView , DetailView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.contrib.auth.views import PasswordChangeView
@@ -91,3 +90,12 @@ class LeaderUserListView(LoginRequiredMixin,HasLeaderAccessPermission,ListView):
                 Q(phone_number__icontains=search)
             )
         return queryset
+
+class LeaderDetailUserView(LoginRequiredMixin,HasLeaderAccessPermission,DetailView):
+    model = UserModel
+    template_name = 'dashboard/leader/user_detail.html'
+
+    def get_context_data(self, **kwargs):
+        context=super().get_context_data(**kwargs)
+        context['ProfileModel']=ProfileModel.objects.get(user=self.object)
+        return context
