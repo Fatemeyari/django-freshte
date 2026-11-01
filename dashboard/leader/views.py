@@ -1,4 +1,5 @@
-from django.views.generic import TemplateView , UpdateView
+from django.contrib.auth.models import User
+from django.views.generic import TemplateView , UpdateView , ListView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.contrib.auth.views import PasswordChangeView
@@ -6,6 +7,7 @@ from django.urls import reverse_lazy
 from django.db import transaction
 from django.contrib import messages
 from django.shortcuts import redirect
+from django.db.models import Q
 
 from dashboard.permissions import HasLeaderAccessPermission
 from .forms import LeaderSecurityEditForm , LeaderProfileEditForm1 , LeaderProfileEditForm2
@@ -75,3 +77,17 @@ class LeaderProfileEditView(LoginRequiredMixin,HasLeaderAccessPermission,UpdateV
         return self.render_to_response(context)
 
 
+class LeaderUserListView(LoginRequiredMixin,HasLeaderAccessPermission,ListView):
+    model = UserModel
+    template_name = 'dashboard/leader/user_list.html'
+    paginate_by = 15
+
+    def get_queryset(self, *args, **kwargs):
+        queryset=super().get_queryset()
+        search = self.request.GET.get('search')
+        if search:
+            queryset = queryset.filter(
+                Q(last_name__icontains=search) |
+                Q(phone_number__icontains=search)
+            )
+        return queryset
