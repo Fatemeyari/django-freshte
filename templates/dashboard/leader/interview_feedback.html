@@ -1,0 +1,614 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard/leader/interview_feedback.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="interview-page">
+
+    <!-- عنوان صفحه -->
+    <div class="interview-header">
+        <div class="interview-header-icon">
+            <i class="fas fa-clipboard-list"></i>
+        </div>
+
+        <div>
+            <span class="interview-eyebrow">مدیریت داوطلبان</span>
+            <h1>فرم بازخورد مصاحبه</h1>
+            <p>بررسی اطلاعات آموزشی داوطلب و ثبت نتیجه مصاحبه</p>
+        </div>
+    </div>
+
+
+    <!-- اطلاعات ثبت‌نام آموزش داوطلب -->
+    <div class="applicant-info">
+
+        <div class="section-header">
+            <div class="section-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+
+            <div>
+                <h2>اطلاعات ثبت‌نام آموزش</h2>
+                <p>پاسخ‌هایی که داوطلب در فرم ثبت‌نام آموزش وارد کرده است.</p>
+            </div>
+        </div>
+
+
+        <!-- نام و نام خانوادگی متقاضی -->
+        <div class="applicant-section">
+
+            <h3>
+                <i class="fas fa-user"></i>
+                مشخصات متقاضی
+            </h3>
+
+            <div class="applicant-grid">
+
+                <div class="applicant-field">
+                    <span>نام و نام خانوادگی</span>
+                    <strong>
+                        {{ volunteer.first_name }}
+                        {{ volunteer.last_name }}
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% if userform %}
+
+            <!-- سوابق آموزشی -->
+            <div class="applicant-section">
+
+                <h3>
+                    <i class="fas fa-book-reader"></i>
+                    سوابق و توانمندی آموزشی
+                </h3>
+
+                <div class="applicant-grid">
+
+                    <div class="applicant-field">
+                        <span>تحصیلات دانشگاه فرهنگیان</span>
+                        <strong>
+                            {% if userform.has_farhangian_education %}
+                                بله
+                            {% else %}
+                                خیر
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                    <div class="applicant-field">
+                        <span>سابقه تدریس</span>
+                        <strong>
+                            {% if userform.teaching_experience %}
+                                بله
+                            {% else %}
+                                خیر
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                    <div class="applicant-field full-width">
+                        <span>زمینه‌های تدریس</span>
+                        <strong>
+                            {{ userform.teaching_fields|default:"ثبت نشده" }}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- زمینه‌های فعالیت -->
+            <div class="applicant-section">
+
+                <h3>
+                    <i class="fas fa-hands-helping"></i>
+                    زمینه‌های فعالیت
+                </h3>
+
+                <div class="applicant-grid">
+
+                    <div class="applicant-field">
+                        <span>تدریس در مراکز</span>
+                        <strong>
+                            {% if userform.teach_at_centers %}
+                                بله
+                            {% else %}
+                                خیر
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                    <div class="applicant-field">
+                        <span>تدریس آنلاین</span>
+                        <strong>
+                            {% if userform.teach_online %}
+                                بله
+                            {% else %}
+                                خیر
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                    <div class="applicant-field">
+                        <span>تدریس در بیمارستان</span>
+                        <strong>
+                            {% if userform.teach_at_hospital %}
+                                بله
+                            {% else %}
+                                خیر
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                    <div class="applicant-field">
+                        <span>بازی با کودکان بستری</span>
+                        <strong>
+                            {% if userform.play_with_children %}
+                                بله
+                            {% else %}
+                                خیر
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                    <div class="applicant-field">
+                        <span>بازی‌درمانی</span>
+                        <strong>
+                            {% if userform.play_therapy %}
+                                بله
+                            {% else %}
+                                خیر
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- میزان تعهد -->
+            <div class="applicant-section">
+
+                <h3>
+                    <i class="fas fa-calendar-alt"></i>
+                    میزان تعهد
+                </h3>
+
+                <div class="applicant-grid">
+
+                    <div class="applicant-field">
+                        <span>مدت تعهد</span>
+                        <strong>
+                            {% if userform.commitment_months %}
+                                {{ userform.commitment_months }} ماه
+                            {% else %}
+                                ثبت نشده
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="applicant-empty">
+                <i class="fas fa-info-circle"></i>
+                <span>
+                    این داوطلب هنوز فرم ثبت‌نام آموزش را تکمیل نکرده است.
+                </span>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- فرم بازخورد مصاحبه -->
+    <form method="post" class="interview-form">
+
+        {% csrf_token %}
+
+        <div class="section-header form-main-header">
+
+            <div class="section-icon">
+                <i class="fas fa-comments"></i>
+            </div>
+
+            <div>
+                <h2>ثبت بازخورد مصاحبه</h2>
+                <p>نتیجه بررسی و ارزیابی داوطلب را ثبت کنید.</p>
+            </div>
+
+        </div>
+
+
+        <!-- زمینه‌های مورد علاقه داوطلب -->
+        <div class="form-section">
+
+            <div class="form-section-title">
+                <i class="fas fa-heart"></i>
+                <h3>زمینه‌های مورد علاقه داوطلب</h3>
+            </div>
+
+            <p class="section-description">
+                زمینه‌هایی را که داوطلب برای فعالیت در آن‌ها مناسب یا علاقه‌مند است مشخص کنید.
+            </p>
+
+            <div class="feedback-options">
+
+                <div class="feedback-option">
+                    <span>آیا داوطلب به تدریس در مراکز علاقه‌مند است؟</span>
+
+                    <label>
+                        <input type="radio"
+                               name="interested_in_center_teaching"
+                               value="True"
+                               required
+                               {% if form.is_bound %}
+                                   {% if form.interested_in_center_teaching.value == 'True' %}checked{% endif %}
+                               {% elif form.instance.pk and form.instance.interested_in_center_teaching %}
+                                   checked
+                               {% endif %}>
+                        بله
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="interested_in_center_teaching"
+                               value="False"
+                               required
+                               {% if form.is_bound %}
+                                   {% if form.interested_in_center_teaching.value == 'False' %}checked{% endif %}
+                               {% elif form.instance.pk and not form.instance.interested_in_center_teaching %}
+                                   checked
+                               {% endif %}>
+                        خیر
+                    </label>
+
+                    {% if form.interested_in_center_teaching.errors %}
+                        <div class="field-errors">
+                            {{ form.interested_in_center_teaching.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+
+                <div class="feedback-option">
+                    <span>آیا داوطلب به تدریس آنلاین علاقه‌مند است؟</span>
+
+                    <label>
+                        <input type="radio"
+                               name="interested_in_online_teaching"
+                               value="True"
+                               required
+                               {% if form.is_bound %}
+                                   {% if form.interested_in_online_teaching.value == 'True' %}checked{% endif %}
+                               {% elif form.instance.pk and form.instance.interested_in_online_teaching %}
+                                   checked
+                               {% endif %}>
+                        بله
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="interested_in_online_teaching"
+                               value="False"
+                               required
+                               {% if form.is_bound %}
+                                   {% if form.interested_in_online_teaching.value == 'False' %}checked{% endif %}
+                               {% elif form.instance.pk and not form.instance.interested_in_online_teaching %}
+                                   checked
+                               {% endif %}>
+                        خیر
+                    </label>
+
+                    {% if form.interested_in_online_teaching.errors %}
+                        <div class="field-errors">
+                            {{ form.interested_in_online_teaching.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+
+                <div class="feedback-option">
+                    <span>آیا داوطلب به تدریس در بیمارستان علاقه‌مند است؟</span>
+
+                    <label>
+                        <input type="radio"
+                               name="interested_in_hospital_teaching"
+                               value="True"
+                               required
+                               {% if form.is_bound %}
+                                   {% if form.interested_in_hospital_teaching.value == 'True' %}checked{% endif %}
+                               {% elif form.instance.pk and form.instance.interested_in_hospital_teaching %}
+                                   checked
+                               {% endif %}>
+                        بله
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="interested_in_hospital_teaching"
+                               value="False"
+                               required
+                               {% if form.is_bound %}
+                                   {% if form.interested_in_hospital_teaching.value == 'False' %}checked{% endif %}
+                               {% elif form.instance.pk and not form.instance.interested_in_hospital_teaching %}
+                                   checked
+                               {% endif %}>
+                        خیر
+                    </label>
+
+                    {% if form.interested_in_hospital_teaching.errors %}
+                        <div class="field-errors">
+                            {{ form.interested_in_hospital_teaching.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+
+                <div class="feedback-option">
+                    <span>آیا داوطلب به بازی با کودکان علاقه‌مند است؟</span>
+
+                    <label>
+                        <input type="radio"
+                               name="interested_in_play_based_activities"
+                               value="True"
+                               required
+                               {% if form.is_bound %}
+                                   {% if form.interested_in_play_based_activities.value == 'True' %}checked{% endif %}
+                               {% elif form.instance.pk and form.instance.interested_in_play_based_activities %}
+                                   checked
+                               {% endif %}>
+                        بله
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="interested_in_play_based_activities"
+                               value="False"
+                               required
+                               {% if form.is_bound %}
+                                   {% if form.interested_in_play_based_activities.value == 'False' %}checked{% endif %}
+                               {% elif form.instance.pk and not form.instance.interested_in_play_based_activities %}
+                                   checked
+                               {% endif %}>
+                        خیر
+                    </label>
+
+                    {% if form.interested_in_play_based_activities.errors %}
+                        <div class="field-errors">
+                            {{ form.interested_in_play_based_activities.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+
+                <div class="feedback-option">
+                    <span>آیا داوطلب به بازی‌درمانی علاقه‌مند است؟</span>
+
+                    <label>
+                        <input type="radio"
+                               name="interested_in_play_therapy"
+                               value="True"
+                               required
+                               {% if form.is_bound %}
+                                   {% if form.interested_in_play_therapy.value == 'True' %}checked{% endif %}
+                               {% elif form.instance.pk and form.instance.interested_in_play_therapy %}
+                                   checked
+                               {% endif %}>
+                        بله
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="interested_in_play_therapy"
+                               value="False"
+                               required
+                               {% if form.is_bound %}
+                                   {% if form.interested_in_play_therapy.value == 'False' %}checked{% endif %}
+                               {% elif form.instance.pk and not form.instance.interested_in_play_therapy %}
+                                   checked
+                               {% endif %}>
+                        خیر
+                    </label>
+
+                    {% if form.interested_in_play_therapy.errors %}
+                        <div class="field-errors">
+                            {{ form.interested_in_play_therapy.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- نتیجه ارزیابی -->
+        <div class="form-section">
+
+            <div class="form-section-title">
+                <i class="fas fa-clipboard-check"></i>
+                <h3>نتیجه ارزیابی</h3>
+            </div>
+
+            <div class="feedback-options">
+
+                <div class="feedback-option">
+                    <span>آیا داوطلب برای عضویت در تیم آموزش تأیید شده است؟</span>
+
+                    <label>
+                        <input type="radio"
+                               name="is_qualified_for_education_team"
+                               value="True"
+                               required
+                               {% if form.is_bound %}
+                                   {% if form.is_qualified_for_education_team.value == 'True' %}checked{% endif %}
+                               {% elif form.instance.pk and form.instance.is_qualified_for_education_team %}
+                                   checked
+                               {% endif %}>
+                        بله
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="is_qualified_for_education_team"
+                               value="False"
+                               required
+                               {% if form.is_bound %}
+                                   {% if form.is_qualified_for_education_team.value == 'False' %}checked{% endif %}
+                               {% elif form.instance.pk and not form.instance.is_qualified_for_education_team %}
+                                   checked
+                               {% endif %}>
+                        خیر
+                    </label>
+
+                    {% if form.is_qualified_for_education_team.errors %}
+                        <div class="field-errors">
+                            {{ form.is_qualified_for_education_team.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+
+                <div class="feedback-option">
+                    <span>آیا داوطلب به مشاوره روان‌شناس خیریه نیاز دارد؟</span>
+
+                    <label>
+                        <input type="radio"
+                               name="needs_charity_psychologist_consultation"
+                               value="True"
+                               required
+                               {% if form.is_bound %}
+                                   {% if form.needs_charity_psychologist_consultation.value == 'True' %}checked{% endif %}
+                               {% elif form.instance.pk and form.instance.needs_charity_psychologist_consultation %}
+                                   checked
+                               {% endif %}>
+                        بله
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="needs_charity_psychologist_consultation"
+                               value="False"
+                               required
+                               {% if form.is_bound %}
+                                   {% if form.needs_charity_psychologist_consultation.value == 'False' %}checked{% endif %}
+                               {% elif form.instance.pk and not form.instance.needs_charity_psychologist_consultation %}
+                                   checked
+                               {% endif %}>
+                        خیر
+                    </label>
+
+                    {% if form.needs_charity_psychologist_consultation.errors %}
+                        <div class="field-errors">
+                            {{ form.needs_charity_psychologist_consultation.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- توضیحات -->
+        <div class="form-section">
+
+            <div class="form-section-title">
+                <i class="fas fa-pen"></i>
+                <h3>توضیحات و یادداشت مصاحبه</h3>
+            </div>
+
+            <div class="form-field">
+
+                <label for="{{ form.notes.id_for_label }}">
+                    توضیحات تکمیلی
+                </label>
+
+                {{ form.notes }}
+
+                {% if form.notes.errors %}
+                    <div class="field-errors">
+                        {{ form.notes.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- تاریخ مصاحبه -->
+        <div class="form-section">
+
+            <div class="form-section-title">
+                <i class="fas fa-calendar-day"></i>
+                <h3>تاریخ مصاحبه</h3>
+            </div>
+
+            <div class="form-field date-field">
+
+                <label for="{{ form.interview_date.id_for_label }}">
+                    تاریخ مصاحبه
+                </label>
+
+                {{ form.interview_date }}
+
+                {% if form.interview_date.errors %}
+                    <div class="field-errors">
+                        {{ form.interview_date.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- خطاهای کلی فرم -->
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+
+        <!-- دکمه ثبت -->
+        <div class="form-submit">
+
+            <div class="submit-description">
+                <i class="fas fa-info-circle"></i>
+                <span>
+                    پس از بررسی اطلاعات، نتیجه مصاحبه را ثبت کنید.
+                </span>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <span>ثبت بازخورد مصاحبه</span>
+                <i class="fas fa-check"></i>
+            </button>
+
+        </div>
+
+    </form>
+
+    {% include 'messages.html' %}
+
+</section>
+
+{% endblock %}

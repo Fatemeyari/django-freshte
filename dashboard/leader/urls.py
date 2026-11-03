@@ -9,5 +9,7 @@ urlpatterns = [
     path('profile-edit/', views.LeaderProfileEditView.as_view(), name='profile-edit'),
     path('user-list/',views.LeaderUserListView.as_view(), name='user-list'),
     path('user-detail/<int:pk>/',views.LeaderDetailUserView.as_view(), name='user-detail'),
+    path('interview-feedback/<int:pk>/', views.LeaderInterviewFeedbackView.as_view(), name='interview-feedback'),
+
 
 ]
