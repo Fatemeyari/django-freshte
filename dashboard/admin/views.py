@@ -1,4 +1,4 @@
-from django.views.generic import TemplateView,UpdateView , ListView
+from django.views.generic import TemplateView,UpdateView , ListView ,CreateView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.contrib.auth.views import PasswordChangeView
@@ -10,9 +10,9 @@ from django.db.models import Q
 
 from dashboard.permissions import HasAdminAccessPermission
 from .forms import (AdminSecurityEditForm ,AdminProfileEditForm1 ,AdminProfileEditForm2 , AdminDetailUserForm ,
-                    AdminInterviewFeedbackForm)
+                    AdminInterviewFeedbackForm , AdminTeachingReportForm)
 from accounts.models import UserModel,ProfileModel
-from forms.models import InterviewFeedbackModel , VolunteerEducation
+from forms.models import InterviewFeedbackModel , VolunteerEducation , TeachingReportModel
 
 class Home(LoginRequiredMixin,HasAdminAccessPermission,TemplateView):
     template_name = 'dashboard/admin/home.html'
@@ -136,5 +136,28 @@ class AdminInterviewFeedbackView(LoginRequiredMixin,HasAdminAccessPermission,Suc
 
         if not form.instance.pk:
             form.instance.leader=self.request.user
+
+        return super().form_valid(form)
+
+
+class AdminTeachingReportView(LoginRequiredMixin,HasAdminAccessPermission,SuccessMessageMixin,CreateView):
+    model=TeachingReportModel
+    form_class=AdminTeachingReportForm
+    template_name = 'dashboard/admin/teaching_report.html'
+    success_message = 'گزارش شما با موفقیت ثبت شد.'
+    success_url = reverse_lazy('dashboard:admin:user-list')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['volunteer'] = UserModel.objects.get(pk=self.kwargs['pk'])
+        return context
+
+    def form_valid(self, form):
+        form.instance.user = get_object_or_404(
+            UserModel,
+            pk=self.kwargs['pk']
+        )
+
+        form.instance.leader = self.request.user
 
         return super().form_valid(form)
