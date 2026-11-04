@@ -9,7 +9,7 @@ from django.shortcuts import redirect
 from django.db.models import Q
 
 from dashboard.permissions import HasAdminAccessPermission
-from .forms import AdminSecurityEditForm ,AdminProfileEditForm1 ,AdminProfileEditForm2
+from .forms import AdminSecurityEditForm ,AdminProfileEditForm1 ,AdminProfileEditForm2 , AdminDetailUserForm
 from accounts.models import UserModel,ProfileModel
 
 class Home(LoginRequiredMixin,HasAdminAccessPermission,TemplateView):
@@ -91,4 +91,17 @@ class AdminUserListView(LoginRequiredMixin,HasAdminAccessPermission,ListView):
                 Q(phone_number__icontains=search)
             )
         return queryset
+
+
+class AdminDetailUserView(LoginRequiredMixin,HasAdminAccessPermission,SuccessMessageMixin,UpdateView):
+    model = UserModel
+    form_class = AdminDetailUserForm
+    success_message = 'تغییرات با موفقیت ثبت شد.'
+    success_url = reverse_lazy('dashboard:admin:user-list')
+    template_name = 'dashboard/admin/user_detail.html'
+
+    def get_context_data(self, **kwargs):
+        context=super().get_context_data(**kwargs)
+        context['ProfileModel']=ProfileModel.objects.get(user=self.object)
+        return context
 

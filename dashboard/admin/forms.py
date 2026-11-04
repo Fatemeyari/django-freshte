@@ -48,3 +48,11 @@ class AdminProfileEditForm2(forms.ModelForm):
             'postal_code': 'کد پستی',
         }
 
+class AdminDetailUserForm(forms.ModelForm):
+    class Meta:
+        model = UserModel
+        fields = ['type']
+
+        labels = {
+            'type': 'نوع کاربر',
+        }

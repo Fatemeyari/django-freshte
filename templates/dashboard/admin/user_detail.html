@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}مشخصات کاربر{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard/admin/user_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="user-detail-container">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1>مشخصات کاربر</h1>
+            <p>مشاهده اطلاعات و ویرایش نوع کاربر</p>
+        </div>
+
+        <a href="{% url 'dashboard:admin:user-list' %}" class="back-btn">
+            بازگشت
+        </a>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- User Summary -->
+        <div class="user-summary-card">
+
+            <div class="user-avatar">
+                {{ object.first_name|first }}{{ object.last_name|first }}
+            </div>
+
+            <div class="user-summary-info">
+                <h2>{{ object.get_fullname }}</h2>
+                <span>{{ object.phone_number }}</span>
+
+                {% if object.is_verified %}
+                    <span class="badge verified">احراز هویت شده</span>
+                {% else %}
+                    <span class="badge not-verified">احراز هویت نشده</span>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <!-- Personal Information -->
+        <div class="detail-card">
+
+            <h3 class="card-title">اطلاعات شخصی</h3>
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <span>نام</span>
+                    <strong>{{ object.first_name|default:"-" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>نام خانوادگی</span>
+                    <strong>{{ object.last_name|default:"-" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>کد ملی</span>
+                    <strong>{{ object.national_code|default:"-" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>شناسه کاربر</span>
+                    <strong>{{ object.fresh_id }}</strong>
+                </div>
+
+                <!-- Editable User Type -->
+                <div class="detail-item">
+
+                    <label for="{{ form.type.id_for_label }}">
+                        نوع کاربر
+                    </label>
+
+                    <select name="type" id="{{ form.type.id_for_label }}" class="role-select">
+
+                        <option value="Normal"
+                            {% if object.type == 'Normal' %}selected{% endif %}>
+                            کاربر عادی
+                        </option>
+
+                        <option value="Leader"
+                            {% if object.type == 'Leader' %}selected{% endif %}>
+                            لیدر
+                        </option>
+
+                        <option value="Admin"
+                            {% if object.type == 'Admin' %}selected{% endif %}>
+                            ادمین
+                        </option>
+
+                        <option value="superuser"
+                            {% if object.type == 'superuser' %}selected{% endif %}>
+                            سوپر یوزر
+                        </option>
+
+                    </select>
+
+                    {% for error in form.type.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="detail-card">
+
+            <h3 class="card-title">اطلاعات تماس</h3>
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <span>شماره تلفن</span>
+                    <strong>{{ object.phone_number }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>آدرس ایمیل</span>
+                    <strong>{{ object.email|default:"-" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>شناسه تلگرام</span>
+                    <strong>{{ object.telegram_id|default:"-" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>نحوه آشنایی</span>
+                    <strong>{{ object.contact_source|default:"-" }}</strong>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Education and Job -->
+        <div class="detail-card">
+
+            <h3 class="card-title">اطلاعات تحصیلی و شغلی</h3>
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <span>مدرک تحصیلی</span>
+                    <strong>{{ object.educational_degree|default:"-" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>رشته تحصیلی</span>
+                    <strong>{{ object.field_of_study|default:"-" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>شغل</span>
+                    <strong>{{ object.job|default:"-" }}</strong>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Address Information -->
+        <div class="detail-card">
+
+            <h3 class="card-title">اطلاعات محل سکونت</h3>
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <span>استان</span>
+                    <strong>{{ ProfileModel.province|default:"-" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>شهر</span>
+                    <strong>{{ ProfileModel.city|default:"-" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>کد پستی</span>
+                    <strong>{{ ProfileModel.postal_code|default:"-" }}</strong>
+                </div>
+
+                <div class="detail-item full-width">
+                    <span>آدرس</span>
+                    <strong>{{ ProfileModel.address|default:"-" }}</strong>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Account Information -->
+        <div class="detail-card">
+
+            <h3 class="card-title">اطلاعات حساب کاربری</h3>
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <span>وضعیت حساب</span>
+
+                    {% if object.is_active %}
+                        <strong class="active-text">فعال</strong>
+                    {% else %}
+                        <strong class="inactive-text">غیرفعال</strong>
+                    {% endif %}
+                </div>
+
+                <div class="detail-item">
+                    <span>تاریخ ثبت‌نام</span>
+                    <strong>{{ object.created_at|date:"Y/m/d - H:i" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>آخرین بروزرسانی</span>
+                    <strong>{{ object.updated_at|date:"Y/m/d - H:i" }}</strong>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-submit-section">
+            <button type="submit" class="save-changes-btn">
+                ثبت تغییرات
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
