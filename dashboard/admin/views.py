@@ -108,31 +108,23 @@ class AdminDetailUserView(LoginRequiredMixin,HasAdminAccessPermission,SuccessMes
         return context
 
 
-class AdminInterviewFeedbackView(LoginRequiredMixin,HasAdminAccessPermission,SuccessMessageMixin,UpdateView):
+class AdminInterviewFeedbackView(LoginRequiredMixin,HasAdminAccessPermission,SuccessMessageMixin,CreateView):
     model=InterviewFeedbackModel
     form_class = AdminInterviewFeedbackForm
     template_name = 'dashboard/admin/interview_feedback.html'
     success_message = 'بازخورد شما با موفقیت ثبت شد.'
     success_url = reverse_lazy('dashboard:admin:user-list')
 
-    def get_object(self, queryset=None):
-        self.volunteer = get_object_or_404(UserModel , pk=self.kwargs['pk'])
-        feedback = InterviewFeedbackModel.objects.filter(
-            user=self.volunteer
-        ).first()
-        if feedback:
-            return feedback
-        return InterviewFeedbackModel(user=self.volunteer, leader=self.request.user)
-
     def get_context_data(self, **kwargs):
         context=super().get_context_data(**kwargs)
+        self.volunteer=UserModel.objects.get(pk=self.kwargs['pk'])
         context['userform'] = VolunteerEducation.objects.filter(user=self.volunteer).first()
         context['leader']=self.request.user
-        context['volunteer'] = self.volunteer
+        context['volunteer'] = UserModel.objects.get(pk=self.kwargs['pk'])
         return context
 
     def form_valid(self, form):
-        form.instance.user=self.volunteer
+        form.instance.user = UserModel.objects.get(pk=self.kwargs['pk'])
 
         if not form.instance.pk:
             form.instance.leader=self.request.user
