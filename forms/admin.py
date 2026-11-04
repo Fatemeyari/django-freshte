@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import VolunteerEducation ,InterviewFeedbackModel
+from .models import VolunteerEducation ,InterviewFeedbackModel , TeachingReportModel
 
 @admin.register(VolunteerEducation)
 class VolunteerEducationAdmin(admin.ModelAdmin):
@@ -43,3 +43,38 @@ class InterviewFeedbackAdmin(admin.ModelAdmin):
     @admin.display(description="Leader")
     def get_leader_fullname(self, obj):
         return obj.leader.get_fullname()
+
+
+@admin.register(TeachingReportModel)
+class TeachingReportAdmin(admin.ModelAdmin):
+    """
+    Admin panel for TeachingReport with related user info display.
+    """
+    list_display = ('get_phone_number', 'get_user_fullname', 'get_leader_fullname', 'created_time')
+    fields = (
+        'user',
+        'leader',
+        'course_name',
+        'grade_level',
+        'teaching_location',
+        'teaching_date',
+        'start_time',
+        'end_time',
+        'notes'
+    )
+    search_fields = ('user__phone_number',)
+    readonly_fields = ('created_time', 'updated_time')
+
+    @admin.display(description='Phone Number')
+    def get_phone_number(self, obj):
+        return obj.user.phone_number
+
+    @admin.display(description="User")
+    def get_user_fullname(self, obj):
+        return obj.user.get_fullname()
+
+    @admin.display(description="Leader")
+    def get_leader_fullname(self, obj):
+        return obj.leader.get_fullname()
+
+
