@@ -3,6 +3,7 @@ from django.utils.translation import gettext_lazy as _
 from django import forms
 
 from accounts.models import UserModel,ProfileModel
+from forms.models import InterviewFeedbackModel
 
 class AdminSecurityEditForm(PasswordChangeForm):
     error_messages = {
@@ -56,3 +57,20 @@ class AdminDetailUserForm(forms.ModelForm):
         labels = {
             'type': 'نوع کاربر',
         }
+
+
+class AdminInterviewFeedbackForm(forms.ModelForm):
+        class Meta:
+            model = InterviewFeedbackModel
+            fields = [
+                'interested_in_center_teaching',
+                'interested_in_online_teaching',
+                'interested_in_hospital_teaching',
+                'interested_in_play_based_activities',
+                'interested_in_play_therapy',
+                'is_qualified_for_education_team',
+                'needs_charity_psychologist_consultation',
+                'notes',
+                'interview_date',
+            ]
+

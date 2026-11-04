@@ -5,12 +5,14 @@ from django.contrib.auth.views import PasswordChangeView
 from django.urls import reverse_lazy
 from django.db import transaction
 from django.contrib import messages
-from django.shortcuts import redirect
+from django.shortcuts import redirect , get_object_or_404
 from django.db.models import Q
 
 from dashboard.permissions import HasAdminAccessPermission
-from .forms import AdminSecurityEditForm ,AdminProfileEditForm1 ,AdminProfileEditForm2 , AdminDetailUserForm
+from .forms import (AdminSecurityEditForm ,AdminProfileEditForm1 ,AdminProfileEditForm2 , AdminDetailUserForm ,
+                    AdminInterviewFeedbackForm)
 from accounts.models import UserModel,ProfileModel
+from forms.models import InterviewFeedbackModel , VolunteerEducation
 
 class Home(LoginRequiredMixin,HasAdminAccessPermission,TemplateView):
     template_name = 'dashboard/admin/home.html'
@@ -105,3 +107,34 @@ class AdminDetailUserView(LoginRequiredMixin,HasAdminAccessPermission,SuccessMes
         context['ProfileModel']=ProfileModel.objects.get(user=self.object)
         return context
 
+
+class AdminInterviewFeedbackView(LoginRequiredMixin,HasAdminAccessPermission,SuccessMessageMixin,UpdateView):
+    model=InterviewFeedbackModel
+    form_class = AdminInterviewFeedbackForm
+    template_name = 'dashboard/admin/interview_feedback.html'
+    success_message = 'بازخورد شما با موفقیت ثبت شد.'
+    success_url = reverse_lazy('dashboard:admin:user-list')
+
+    def get_object(self, queryset=None):
+        self.volunteer = get_object_or_404(UserModel , pk=self.kwargs['pk'])
+        feedback = InterviewFeedbackModel.objects.filter(
+            user=self.volunteer
+        ).first()
+        if feedback:
+            return feedback
+        return InterviewFeedbackModel(user=self.volunteer, leader=self.request.user)
+
+    def get_context_data(self, **kwargs):
+        context=super().get_context_data(**kwargs)
+        context['userform'] = VolunteerEducation.objects.filter(user=self.volunteer).first()
+        context['leader']=self.request.user
+        context['volunteer'] = self.volunteer
+        return context
+
+    def form_valid(self, form):
+        form.instance.user=self.volunteer
+
+        if not form.instance.pk:
+            form.instance.leader=self.request.user
+
+        return super().form_valid(form)
