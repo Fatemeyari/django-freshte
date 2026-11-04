@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}مدیریت کاربران{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard/admin/user_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="users-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1>مدیریت کاربران</h1>
+            <p>مشاهده و مدیریت کاربران سامانه</p>
+        </div>
+    </div>
+
+
+    <!-- Search Section -->
+    <div class="search-card">
+
+        <form method="GET" class="search-form">
+
+            <div class="search-input-wrapper">
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ request.GET.search|default:'' }}"
+                    placeholder="جستجو بر اساس نام خانوادگی یا شماره تلفن..."
+                >
+            </div>
+
+            <button type="submit" class="search-button">
+                جستجو
+            </button>
+
+            {% if request.GET.search %}
+                <a href="{% url 'dashboard:admin:user-list' %}"
+                   class="reset-button">
+                    پاک کردن
+                </a>
+            {% endif %}
+
+        </form>
+
+    </div>
+
+
+    <!-- Users List -->
+    <div class="users-card">
+
+        <div class="users-card-header">
+            <h2>فهرست کاربران</h2>
+            <span>{{ paginator.count }} کاربر</span>
+        </div>
+
+
+        <!-- Users Table -->
+        <div class="users-table-wrapper">
+
+            <table class="users-table">
+
+                <thead>
+                    <tr>
+                        <th>نام</th>
+                        <th>نام خانوادگی</th>
+                        <th>شماره تلفن</th>
+                        <th>وضعیت تأیید</th>
+                        <th>نوع کاربر</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    {% for user in object_list %}
+
+                        <tr>
+
+                            <td>
+                                {{ user.first_name|default:"-" }}
+                            </td>
+
+                            <td>
+                                {{ user.last_name|default:"-" }}
+                            </td>
+
+                            <td class="phone-number">
+                                {{ user.phone_number|default:"-" }}
+                            </td>
+
+
+                            <!-- Verification Status -->
+                            <td>
+                                {% if user.is_verified %}
+                                    <span class="status-badge verified">
+                                        تأیید شده
+                                    </span>
+                                {% else %}
+                                    <span class="status-badge not-verified">
+                                        تأیید نشده
+                                    </span>
+                                {% endif %}
+                            </td>
+
+
+                            <!-- User Type -->
+                            <td>
+
+                                {% if user.type == "Admin" %}
+
+                                    <span class="role-badge admin-role">
+                                        ادمین
+                                    </span>
+
+                                {% elif user.type == "Leader" %}
+
+                                    <span class="role-badge leader-role">
+                                        لیدر
+                                    </span>
+
+                                {% elif user.type == "Normal" %}
+
+                                    <span class="role-badge volunteer-role">
+                                        داوطلب
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="role-badge">
+                                        نامشخص
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- User Actions -->
+                            <td>
+
+                                <div class="user-actions">
+
+                                    <!-- User Details -->
+                                    <a href="#"
+                                       class="action-button detail-button">
+                                        مشاهده مشخصات
+                                    </a>
+
+
+                                    <!-- Register Interview Feedback -->
+                                    <a href="#"
+                                       class="action-button feedback-button">
+                                        ثبت بازخورد مصاحبه
+                                    </a>
+
+
+                                    <!-- Register Teaching Report -->
+                                    <a href="#"
+                                       class="action-button report-button">
+                                        ثبت گزارش تدریس
+                                    </a>
+
+
+                                    <!-- Show Teaching Reports -->
+                                    <a href="#"
+                                       class="action-button report-button">
+                                        نمایش گزارش‌ها
+                                    </a>
+
+
+                                    <!-- Show Interview Result -->
+                                    <a href="#"
+                                       class="action-button feedback-button">
+                                        نمایش نتیجه مصاحبه
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                کاربری برای نمایش وجود ندارد.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Pagination -->
+        {% if is_paginated %}
+
+            <div class="pagination">
+
+                {% if page_obj.has_previous %}
+
+                    <a href="?page=1{% if request.GET.search %}&search={{ request.GET.search|urlencode }}{% endif %}"
+                       class="pagination-button">
+                        صفحه اول
+                    </a>
+
+                    <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search|urlencode }}{% endif %}"
+                       class="pagination-button">
+                        قبلی
+                    </a>
+
+                {% endif %}
+
+
+                <span class="pagination-info">
+                    صفحه {{ page_obj.number }} از {{ paginator.num_pages }}
+                </span>
+
+
+                {% if page_obj.has_next %}
+
+                    <a href="?page={{ page_obj.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search|urlencode }}{% endif %}"
+                       class="pagination-button">
+                        بعدی
+                    </a>
+
+                    <a href="?page={{ paginator.num_pages }}{% if request.GET.search %}&search={{ request.GET.search|urlencode }}{% endif %}"
+                       class="pagination-button">
+                        صفحه آخر
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

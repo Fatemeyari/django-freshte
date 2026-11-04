@@ -1,4 +1,4 @@
-from django.views.generic import TemplateView,UpdateView
+from django.views.generic import TemplateView,UpdateView , ListView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.contrib.auth.views import PasswordChangeView
@@ -6,6 +6,7 @@ from django.urls import reverse_lazy
 from django.db import transaction
 from django.contrib import messages
 from django.shortcuts import redirect
+from django.db.models import Q
 
 from dashboard.permissions import HasAdminAccessPermission
 from .forms import AdminSecurityEditForm ,AdminProfileEditForm1 ,AdminProfileEditForm2
@@ -74,3 +75,20 @@ class AdminProfileEditView(LoginRequiredMixin,HasAdminAccessPermission,UpdateVie
             return redirect(self.get_success_url())
         context = self.get_context_data(form=form, form2=form2)
         return self.render_to_response(context)
+
+
+class AdminUserListView(LoginRequiredMixin,HasAdminAccessPermission,ListView):
+    model = UserModel
+    template_name = 'dashboard/admin/user_list.html'
+    paginate_by = 15
+
+    def get_queryset(self, *args, **kwargs):
+        queryset=super().get_queryset()
+        search = self.request.GET.get('search')
+        if search:
+            queryset = queryset.filter(
+                Q(last_name__icontains=search) |
+                Q(phone_number__icontains=search)
+            )
+        return queryset
+
