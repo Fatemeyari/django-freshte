@@ -10,6 +10,7 @@ urlpatterns = [
     path('user-list/',views.LeaderUserListView.as_view(), name='user-list'),
     path('user-detail/<int:pk>/',views.LeaderDetailUserView.as_view(), name='user-detail'),
     path('interview-feedback/<int:pk>/', views.LeaderInterviewFeedbackView.as_view(), name='interview-feedback'),
+    path('teaching-report/<int:pk>/', views.LeaderTeachingReportView.as_view(), name='teaching-report'),
 
 
 ]

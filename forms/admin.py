@@ -50,7 +50,7 @@ class TeachingReportAdmin(admin.ModelAdmin):
     """
     Admin panel for TeachingReport with related user info display.
     """
-    list_display = ('get_phone_number', 'get_user_fullname', 'get_leader_fullname', 'created_time')
+    list_display = ('get_phone_number', 'get_user_fullname', 'get_leader_fullname', 'teaching_date')
     fields = (
         'user',
         'leader',

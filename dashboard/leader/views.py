@@ -1,4 +1,4 @@
-from django.views.generic import TemplateView , UpdateView , ListView , DetailView
+from django.views.generic import TemplateView , UpdateView , ListView , DetailView  , CreateView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.contrib.auth.views import PasswordChangeView
@@ -10,10 +10,10 @@ from django.db.models import Q
 
 from dashboard.permissions import HasLeaderAccessPermission
 from .forms import (LeaderSecurityEditForm , LeaderProfileEditForm1 , LeaderProfileEditForm2 ,
-                    LeaderInterviewFeedbackForm)
+                    LeaderInterviewFeedbackForm , LeaderTeachingReportForm)
 
 from accounts.models import UserModel,ProfileModel
-from forms.models import InterviewFeedbackModel , VolunteerEducation
+from forms.models import InterviewFeedbackModel , VolunteerEducation , TeachingReportModel
 
 class Home(LoginRequiredMixin,HasLeaderAccessPermission,TemplateView):
     template_name = 'dashboard/leader/home.html'
@@ -135,3 +135,24 @@ class LeaderInterviewFeedbackView(LoginRequiredMixin,HasLeaderAccessPermission,S
         return super().form_valid(form)
 
 
+class LeaderTeachingReportView(LoginRequiredMixin,HasLeaderAccessPermission,SuccessMessageMixin,CreateView):
+    model=TeachingReportModel
+    form_class=LeaderTeachingReportForm
+    template_name = 'dashboard/leader/teaching_report.html'
+    success_message = 'گزارش شما با موفقیت ثبت شد.'
+    success_url = reverse_lazy('dashboard:leader:user-list')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['volunteer'] = UserModel.objects.get(pk=self.kwargs['pk'])
+        return context
+
+    def form_valid(self, form):
+        form.instance.user = get_object_or_404(
+            UserModel,
+            pk=self.kwargs['pk']
+        )
+
+        form.instance.leader = self.request.user
+
+        return super().form_valid(form)

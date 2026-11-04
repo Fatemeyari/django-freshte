@@ -1,0 +1,360 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard/leader/teaching_report.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="teaching-report-page">
+
+    <!-- =========================
+         Page Header
+    ========================== -->
+
+    <div class="teaching-report-header">
+
+        <div class="teaching-report-header-icon">
+            <i class="fas fa-chalkboard-teacher"></i>
+        </div>
+
+        <div class="teaching-report-header-content">
+
+            <span class="teaching-report-eyebrow">
+                تیم آموزش
+            </span>
+
+            <h1>
+                ثبت گزارش تدریس
+            </h1>
+
+            <p>
+                لطفاً اطلاعات جلسهٔ تدریس را با دقت ثبت کنید.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         Volunteer Information
+    ========================== -->
+
+    <div class="volunteer-info-card">
+
+        <div class="volunteer-info-icon">
+            <i class="fas fa-user-graduate"></i>
+        </div>
+
+        <div class="volunteer-info-content">
+
+            <span>
+                گزارش تدریس برای داوطلب
+            </span>
+
+            <h2>
+                {{ volunteer.get_fullname }}
+            </h2>
+
+        </div>
+
+        <div class="volunteer-info-badge">
+            <i class="fas fa-user-check"></i>
+            <span>داوطلب</span>
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         Required Hint
+    ========================== -->
+
+    <div class="form-required-hint">
+
+        <span class="required">*</span>
+
+        <span>
+            تکمیل فیلدهای دارای ستاره الزامی است.
+        </span>
+    </div>
+
+
+    <!-- =========================
+         Teaching Report Form
+    ========================== -->
+
+    <form method="post" class="teaching-report-form">
+
+        {% csrf_token %}
+
+
+        <!-- =========================
+             Teaching Information
+        ========================== -->
+
+        <div class="form-section">
+
+            <div class="form-section-header">
+
+                <div class="form-section-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+
+                <div>
+
+                    <h2>
+                        اطلاعات جلسهٔ تدریس
+                    </h2>
+
+                    <p>
+                        مشخصات درس و محل برگزاری جلسه را وارد کنید.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <!-- Course Name -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.course_name.id_for_label }}">
+
+                        نام درس
+
+                        <span class="required">*</span>
+
+                    </label>
+
+                    {{ form.course_name }}
+
+                    {% for error in form.course_name.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- Grade Level -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.grade_level.id_for_label }}">
+
+                        پایهٔ درس
+
+                        <span class="required">*</span>
+
+                    </label>
+
+                    {{ form.grade_level }}
+
+                    {% for error in form.grade_level.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- Teaching Location -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.teaching_location.id_for_label }}">
+
+                        محل تدریس
+
+                        <span class="required">*</span>
+
+                    </label>
+
+                    {{ form.teaching_location }}
+
+                    {% for error in form.teaching_location.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- Teaching Date -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.teaching_date.id_for_label }}">
+
+                        تاریخ تدریس
+
+                        <span class="required">*</span>
+
+                    </label>
+
+                    {{ form.teaching_date }}
+
+                    {% for error in form.teaching_date.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- Start Time -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.start_time.id_for_label }}">
+
+                        ساعت شروع تدریس
+
+                        <span class="required">*</span>
+
+                    </label>
+
+                    {{ form.start_time }}
+
+                    {% for error in form.start_time.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- End Time -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.end_time.id_for_label }}">
+
+                        ساعت پایان تدریس
+
+                        <span class="required">*</span>
+
+                    </label>
+
+                    {{ form.end_time }}
+
+                    {% for error in form.end_time.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             Notes
+        ========================== -->
+
+        <div class="form-section">
+
+            <div class="form-section-header">
+
+                <div class="form-section-icon">
+                    <i class="fas fa-comment-alt"></i>
+                </div>
+
+                <div>
+
+                    <h2>
+                        یادداشت و توضیحات
+
+                        <span class="optional">
+                            اختیاری
+                        </span>
+
+                    </h2>
+
+                    <p>
+                        نکات تکمیلی مربوط به جلسهٔ تدریس را ثبت کنید.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-field">
+
+                <label for="{{ form.notes.id_for_label }}">
+                    یادداشت
+                    <span class="optional">اختیاری</span>
+                </label>
+
+                {{ form.notes }}
+
+                <small class="field-hint">
+                    اگر نکتهٔ خاصی، پیشنهاد یا انتقادی دارید،
+                    می‌توانید در این قسمت یادداشت کنید.
+                </small>
+
+                {% for error in form.notes.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             Non Field Errors
+        ========================== -->
+
+        {% if form.non_field_errors %}
+
+            <div class="form-errors">
+
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- =========================
+             Submit
+        ========================== -->
+
+        <div class="form-submit">
+
+            <div class="form-submit-info">
+
+                <i class="fas fa-info-circle"></i>
+
+                <span>
+                    لطفاً اطلاعات گزارش را بررسی کرده و سپس ثبت کنید.
+                </span>
+
+            </div>
+
+
+            <button type="submit" class="submit-btn">
+
+                <span>
+                    ثبت گزارش تدریس
+                </span>
+
+                <i class="fas fa-arrow-left"></i>
+
+            </button>
+
+        </div>
+
+    </form>
+
+    {% include 'messages.html' %}
+
+</section>
+
+{% endblock %}

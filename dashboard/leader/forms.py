@@ -3,7 +3,7 @@ from django.utils.translation import gettext_lazy as _
 from django import forms
 
 from accounts.models import UserModel,ProfileModel
-from forms.models import InterviewFeedbackModel
+from forms.models import InterviewFeedbackModel , TeachingReportModel
 
 class LeaderSecurityEditForm(PasswordChangeForm):
     error_messages = {
@@ -62,4 +62,20 @@ class LeaderInterviewFeedbackForm(forms.ModelForm):
                 'needs_charity_psychologist_consultation',
                 'notes',
                 'interview_date',
+                ]
+
+
+
+
+class LeaderTeachingReportForm(forms.ModelForm):
+    class Meta:
+        model=TeachingReportModel
+        fields=[
+                'course_name',
+                'grade_level',
+                'teaching_location',
+                'teaching_date',
+                'start_time',
+                'end_time',
+                'notes',
                 ]
