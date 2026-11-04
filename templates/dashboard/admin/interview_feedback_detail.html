@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}نتایج مصاحبه{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard/admin/interview_feedback_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="feedback-list-page">
+
+    <div class="feedback-list-header">
+        <h2>نتایج مصاحبه</h2>
+        <p>متقاضی: {{ volunteer.get_fullname }}</p>
+    </div>
+
+    <div class="feedback-list">
+
+        {% for feedback in object_list %}
+
+            <div class="feedback-card">
+
+                <div class="feedback-card-header">
+                    <div>
+                        <h3>نتیجه مصاحبه</h3>
+                        <span>مصاحبه‌کننده: {{ feedback.leader.get_fullname }}</span>
+                    </div>
+
+                    <span class="interview-date">
+                        {{ feedback.interview_date|default:"بدون تاریخ" }}
+                    </span>
+                </div>
+
+                <div class="feedback-card-info">
+
+                    <div class="feedback-item">
+                        <span>علاقه‌مند به تدریس در مرکز</span>
+                        {% if feedback.interested_in_center_teaching %}
+                            <b class="status yes">بله</b>
+                        {% else %}
+                            <b class="status no">خیر</b>
+                        {% endif %}
+                    </div>
+
+                    <div class="feedback-item">
+                        <span>علاقه‌مند به تدریس آنلاین</span>
+                        {% if feedback.interested_in_online_teaching %}
+                            <b class="status yes">بله</b>
+                        {% else %}
+                            <b class="status no">خیر</b>
+                        {% endif %}
+                    </div>
+
+                    <div class="feedback-item">
+                        <span>علاقه‌مند به تدریس در بیمارستان</span>
+                        {% if feedback.interested_in_hospital_teaching %}
+                            <b class="status yes">بله</b>
+                        {% else %}
+                            <b class="status no">خیر</b>
+                        {% endif %}
+                    </div>
+
+                    <div class="feedback-item">
+                        <span>علاقه‌مند به فعالیت‌های بازی‌محور</span>
+                        {% if feedback.interested_in_play_based_activities %}
+                            <b class="status yes">بله</b>
+                        {% else %}
+                            <b class="status no">خیر</b>
+                        {% endif %}
+                    </div>
+
+                    <div class="feedback-item">
+                        <span>علاقه‌مند به بازی‌درمانی</span>
+                        {% if feedback.interested_in_play_therapy %}
+                            <b class="status yes">بله</b>
+                        {% else %}
+                            <b class="status no">خیر</b>
+                        {% endif %}
+                    </div>
+
+                    <div class="feedback-item">
+                        <span>واجد شرایط عضویت در تیم آموزش</span>
+                        {% if feedback.is_qualified_for_education_team %}
+                            <b class="status yes">بله</b>
+                        {% else %}
+                            <b class="status no">خیر</b>
+                        {% endif %}
+                    </div>
+
+                    <div class="feedback-item">
+                        <span>نیازمند مشاوره روان‌شناس خیریه</span>
+                        {% if feedback.needs_charity_psychologist_consultation %}
+                            <b class="status yes">بله</b>
+                        {% else %}
+                            <b class="status no">خیر</b>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                <div class="feedback-notes">
+                    <h4>توضیحات مصاحبه‌کننده</h4>
+                    <p>{{ feedback.notes|default:"توضیحی ثبت نشده است." }}</p>
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-feedback">
+                <h3>نتیجه‌ای ثبت نشده است!</h3>
+                <p>هنوز نتیجه‌ای برای مصاحبه این داوطلب ثبت نشده است.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% if is_paginated %}
+        <div class="pagination">
+
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">قبلی</a>
+            {% endif %}
+
+            <span>
+                صفحه {{ page_obj.number }} از {{ paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">بعدی</a>
+            {% endif %}
+
+        </div>
+    {% endif %}
+
+</section>
+
+{% endblock %}

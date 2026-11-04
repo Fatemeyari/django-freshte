@@ -12,5 +12,6 @@ urlpatterns = [
     path('interview-feedback/<int:pk>/', views.AdminInterviewFeedbackView.as_view(), name='interview-feedback'),
     path('teaching-report/<int:pk>/' ,views.AdminTeachingReportView.as_view(), name='teaching-report' ),
     path('teaching-report-list/<int:pk>/', views.AdminTeachingReportListView.as_view(), name='teaching-report-list'),
+    path('interview-feedback-detail/<int:pk>/', views.AdminInterviewFeedbackDetailView.as_view(), name='interview-feedback-detail'),
 
 ]

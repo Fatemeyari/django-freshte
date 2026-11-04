@@ -172,3 +172,16 @@ class AdminTeachingReportListView(LoginRequiredMixin,HasAdminAccessPermission,Li
         context = super().get_context_data(**kwargs)
         context['volunteer'] = UserModel.objects.get(pk=self.kwargs['pk'])
         return context
+
+class AdminInterviewFeedbackDetailView(LoginRequiredMixin,HasAdminAccessPermission,ListView):
+    model=InterviewFeedbackModel
+    template_name = 'dashboard/admin/interview_feedback_detail.html'
+
+    def get_queryset(self):
+        return InterviewFeedbackModel.objects.filter(
+            user_id=self.kwargs['pk']
+        )
+    def get_context_data(self, **kwargs):
+        context=super().get_context_data(**kwargs)
+        context['volunteer'] = UserModel.objects.get(pk=self.kwargs['pk'])
+        return context
