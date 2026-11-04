@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}گزارش‌های تدریس{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard/admin/teaching_report_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="report-list-page">
+
+    <div class="report-list-header">
+        <div>
+            <span class="report-eyebrow">تیم آموزش</span>
+            <h1>گزارش‌های تدریس</h1>
+            <p>گزارش جلسات تدریس داوطلب: {{ volunteer.get_fullname }}</p>
+        </div>
+    </div>
+
+    <div class="report-list">
+
+        {% for report in object_list %}
+
+            <div class="report-card">
+
+                <div class="report-card-header">
+                    <div>
+                        <h3>{{ report.course_name }}</h3>
+                        <span>پایه: {{ report.grade_level }}</span>
+                    </div>
+
+                    <span class="report-date">
+                        {{ report.teaching_date }}
+                    </span>
+                </div>
+
+                <div class="report-card-info">
+
+                    <div>
+                        <span>محل تدریس</span>
+                        <strong>{{ report.get_teaching_location_display }}</strong>
+                    </div>
+
+                    <div>
+                        <span>ساعت تدریس</span>
+                        <strong>
+                            {{ report.start_time }} تا {{ report.end_time }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>ثبت‌کننده گزارش</span>
+                        <strong>{{ report.leader.get_fullname }}</strong>
+                    </div>
+
+                </div>
+
+                {% if report.notes %}
+                    <div class="report-notes">
+                        <span>یادداشت:</span>
+                        {{ report.notes }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-reports">
+                <i class="fas fa-clipboard-list"></i>
+                <p>هنوز گزارشی برای این داوطلب ثبت نشده است.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- Pagination -->
+
+    {% if is_paginated %}
+
+        <div class="pagination">
+
+            {% if page_obj.has_previous %}
+
+                <a href="?page=1" class="pagination-button">
+                    صفحه اول
+                </a>
+
+                <a href="?page={{ page_obj.previous_page_number }}" class="pagination-button">
+                    قبلی
+                </a>
+
+            {% endif %}
+
+            <span class="pagination-info">
+                صفحه {{ page_obj.number }} از {{ paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+
+                <a href="?page={{ page_obj.next_page_number }}" class="pagination-button">
+                    بعدی
+                </a>
+
+                <a href="?page={{ paginator.num_pages }}" class="pagination-button">
+                    صفحه آخر
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

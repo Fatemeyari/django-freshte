@@ -1,0 +1,128 @@
+.report-list-page {
+    direction: rtl;
+}
+
+.report-list-header {
+    margin-bottom: 25px;
+}
+
+.report-list-header h1 {
+    font-size: 21px;
+    margin: 8px 0;
+}
+
+.report-list-header p {
+    font-size: 13px;
+    color: #94a0b0;
+}
+
+.report-eyebrow {
+    color: #5274d9;
+    font-size: 12px;
+}
+
+.report-card {
+    background: #fff;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+.report-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.report-card-header h3 {
+    font-size: 15px;
+    margin: 0 0 7px;
+}
+
+.report-card-header span,
+.report-card-info span {
+    font-size: 11px;
+    color: #94a0b0;
+}
+
+.report-date {
+    background: #f1f5ff;
+    color: #5274d9 !important;
+    padding: 7px 10px;
+    border-radius: 7px;
+}
+
+.report-card-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.report-card-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.report-card-info strong {
+    font-size: 12px;
+    color: #334155;
+}
+
+.report-notes {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #edf0f4;
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.9;
+}
+
+.report-notes span {
+    font-weight: 700;
+}
+
+.empty-reports {
+    text-align: center;
+    padding: 45px 15px;
+    color: #94a0b0;
+    font-size: 13px;
+}
+
+.empty-reports i {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+/* Pagination */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 16px 10px;
+}
+
+.pagination-button {
+    padding: 8px 10px;
+    font-size: 11px;
+    text-decoration: none;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    color: #475569;
+}
+
+.pagination-button:hover {
+    background: #5274d9;
+    color: #fff;
+}
+
+.pagination-info {
+    font-size: 12px;
+    color: #64748b;
+}
