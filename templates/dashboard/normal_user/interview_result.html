@@ -1,0 +1,385 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard/normal_user/interview_result.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="interview-result-page">
+
+    <!-- Page Header -->
+
+    <div class="result-header">
+
+        <div class="result-header-icon">
+            <i class="fas fa-clipboard-check"></i>
+        </div>
+
+        <div class="result-header-content">
+
+            <span class="result-eyebrow">
+                بخش داوطلبان
+            </span>
+
+            <h1>
+                نتیجهٔ مصاحبه
+            </h1>
+
+            <p>
+                در این قسمت می‌توانید نتیجه و جزئیات مصاحبهٔ خود را مشاهده کنید.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    {% if feedback %}
+
+        <!-- Result Status -->
+
+        <div class="result-status-card">
+
+            <div class="result-status-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+
+            <div class="result-status-content">
+
+                <span>
+                    وضعیت درخواست
+                </span>
+
+                <h2>
+                    نتیجهٔ مصاحبهٔ شما ثبت شده است.
+                </h2>
+
+                <p>
+                    لطفاً جزئیات نتیجه را در ادامه مطالعه کنید.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Interview Information -->
+
+        <div class="result-info-card">
+
+            <div class="section-heading">
+
+                <div class="section-heading-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+
+                <div>
+                    <h2>اطلاعات مصاحبه</h2>
+                    <p>مشخصات ثبت‌شده برای مصاحبهٔ شما</p>
+                </div>
+
+            </div>
+
+
+            <div class="info-grid">
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        تاریخ مصاحبه
+                    </span>
+
+                    <strong>
+                        {{ feedback.interview_date|default:"ثبت نشده" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        مسئول مصاحبه
+                    </span>
+
+                    <strong>
+                        {{ feedback.leader.first_name }}
+                        {{ feedback.leader.last_name }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Interests -->
+
+        <div class="result-info-card">
+
+            <div class="section-heading">
+
+                <div class="section-heading-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+
+                <div>
+                    <h2>زمینه‌های همکاری</h2>
+                    <p>وضعیت علاقه‌مندی‌های ثبت‌شده در مصاحبه</p>
+                </div>
+
+            </div>
+
+
+            <div class="result-list">
+
+                <div class="result-row">
+
+                    <span>تدریس در مرکز</span>
+
+                    {% if feedback.interested_in_center_teaching %}
+                        <span class="answer-badge answer-yes">
+                            <i class="fas fa-check"></i>
+                            بله
+                        </span>
+                    {% else %}
+                        <span class="answer-badge answer-no">
+                            <i class="fas fa-times"></i>
+                            خیر
+                        </span>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <span>تدریس آنلاین</span>
+
+                    {% if feedback.interested_in_online_teaching %}
+                        <span class="answer-badge answer-yes">
+                            <i class="fas fa-check"></i>
+                            بله
+                        </span>
+                    {% else %}
+                        <span class="answer-badge answer-no">
+                            <i class="fas fa-times"></i>
+                            خیر
+                        </span>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <span>تدریس در بیمارستان</span>
+
+                    {% if feedback.interested_in_hospital_teaching %}
+                        <span class="answer-badge answer-yes">
+                            <i class="fas fa-check"></i>
+                            بله
+                        </span>
+                    {% else %}
+                        <span class="answer-badge answer-no">
+                            <i class="fas fa-times"></i>
+                            خیر
+                        </span>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <span>فعالیت‌های مبتنی بر بازی</span>
+
+                    {% if feedback.interested_in_play_based_activities %}
+                        <span class="answer-badge answer-yes">
+                            <i class="fas fa-check"></i>
+                            بله
+                        </span>
+                    {% else %}
+                        <span class="answer-badge answer-no">
+                            <i class="fas fa-times"></i>
+                            خیر
+                        </span>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <span>بازی‌درمانی</span>
+
+                    {% if feedback.interested_in_play_therapy %}
+                        <span class="answer-badge answer-yes">
+                            <i class="fas fa-check"></i>
+                            بله
+                        </span>
+                    {% else %}
+                        <span class="answer-badge answer-no">
+                            <i class="fas fa-times"></i>
+                            خیر
+                        </span>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Interview Evaluation -->
+
+        <div class="result-info-card">
+
+            <div class="section-heading">
+
+                <div class="section-heading-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+
+                <div>
+                    <h2>نتیجهٔ ارزیابی</h2>
+                    <p>وضعیت ارزیابی و نیازهای تکمیلی شما</p>
+                </div>
+
+            </div>
+
+
+            <div class="evaluation-grid">
+
+                <div class="evaluation-item">
+
+                    <div class="evaluation-item-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+
+                    <div class="evaluation-item-content">
+
+                        <span>
+                            وضعیت عضویت در تیم آموزش
+                        </span>
+
+                        {% if feedback.is_qualified_for_education_team %}
+                            <strong class="evaluation-positive">
+                                واجد شرایط عضویت در تیم آموزش
+                            </strong>
+                        {% else %}
+                            <strong class="evaluation-negative">
+                                در حال حاضر واجد شرایط عضویت در تیم آموزش نیستید
+                            </strong>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <div class="evaluation-item">
+
+                    <div class="evaluation-item-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+
+                    <div class="evaluation-item-content">
+
+                        <span>
+                            نیاز به مشاورهٔ روان‌شناس خیریه
+                        </span>
+
+                        {% if feedback.needs_charity_psychologist_consultation %}
+                            <strong class="evaluation-warning">
+                                نیاز به دریافت مشاوره
+                            </strong>
+                        {% else %}
+                            <strong class="evaluation-positive">
+                                نیازی به مشاوره ثبت نشده است
+                            </strong>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Notes -->
+
+        <div class="result-info-card">
+
+            <div class="section-heading">
+
+                <div class="section-heading-icon">
+                    <i class="fas fa-comment-alt"></i>
+                </div>
+
+                <div>
+                    <h2>توضیحات و یادداشت مسئول مصاحبه</h2>
+                    <p>توضیحات تکمیلی دربارهٔ نتیجهٔ مصاحبه</p>
+                </div>
+
+            </div>
+
+
+            {% if feedback.notes %}
+
+                <div class="result-notes">
+                    {{ feedback.notes|linebreaksbr }}
+                </div>
+
+            {% else %}
+
+                <div class="empty-notes">
+                    <i class="fas fa-info-circle"></i>
+                    توضیحات تکمیلی برای این مصاحبه ثبت نشده است.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+    {% else %}
+
+        <!-- No Result -->
+
+        <div class="no-result-card">
+
+            <div class="no-result-icon">
+                <i class="fas fa-hourglass-half"></i>
+            </div>
+
+            <h2>
+                هنوز نتیجه‌ای ثبت نشده است.
+            </h2>
+
+            <p>
+                نتیجهٔ مصاحبهٔ شما هنوز در سامانه ثبت نشده است.
+                پس از ثبت نتیجه توسط مسئول مربوطه، می‌توانید
+                جزئیات آن را از همین صفحه مشاهده کنید.
+            </p>
+
+            <span class="pending-badge">
+                <i class="fas fa-clock"></i>
+                در انتظار ثبت نتیجه
+            </span>
+
+        </div>
+
+    {% endif %}
+
+    {% include 'messages.html' %}
+
+</section>
+
+{% endblock %}

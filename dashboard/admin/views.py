@@ -165,7 +165,7 @@ class AdminTeachingReportListView(LoginRequiredMixin,HasAdminAccessPermission,Li
         context['volunteer'] = UserModel.objects.get(pk=self.kwargs['pk'])
         return context
 
-class AdminInterviewFeedbackDetailView(LoginRequiredMixin,HasAdminAccessPermission,ListView):
+class AdminInterviewFeedbackListView(LoginRequiredMixin,HasAdminAccessPermission,ListView):
     model=InterviewFeedbackModel
     template_name = 'dashboard/admin/interview_feedback_detail.html'
 

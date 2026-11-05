@@ -10,6 +10,7 @@ from django.shortcuts import redirect
 from dashboard.permissions import HasNormalUserAccessPermission
 from .forms import NormalUserSecurityEditForm, UserProfileEditForm1, UserProfileEditForm2
 from accounts.models import UserModel,ProfileModel
+from forms.models import InterviewFeedbackModel
 
 class Home(LoginRequiredMixin,HasNormalUserAccessPermission,TemplateView):
     template_name = 'dashboard/normal_user/home.html'
@@ -73,4 +74,10 @@ class UserProfileEditView(LoginRequiredMixin,HasNormalUserAccessPermission,Updat
         context = self.get_context_data(form=form, form2=form2)
         return self.render_to_response(context)
 
+class UserInterviewResultView(LoginRequiredMixin,HasNormalUserAccessPermission,TemplateView):
+    template_name = 'dashboard/normal_user/interview_result.html'
 
+    def get_context_data(self, **kwargs):
+        context=super().get_context_data(**kwargs)
+        context['feedback'] =InterviewFeedbackModel.objects.filter(user=self.request.user).first()
+        return context
