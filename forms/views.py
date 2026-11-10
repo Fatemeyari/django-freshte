@@ -15,11 +15,19 @@ class ListFormView(TemplateView):
 class VolunteerEducationView(LoginRequiredMixin,View):
     template_name = 'forms/volunteer_education.html'
 
+
+
     def get(self,request):
         form=VolunteerEducationForm()
         return render(request , self.template_name, {'form':form})
 
     def post(self,request):
+        check_exist = VolunteerEducation.objects.filter(
+            user=request.user
+        ).exists()
+        if check_exist:
+            messages.warning(request, 'شما قبلاً فرم ثبت‌نام خود را تکمیل کرده‌اید.')
+            return redirect('forms:forms')
         form=VolunteerEducationForm(request.POST)
         if form.is_valid():
             user=request.user
@@ -47,7 +55,9 @@ class VolunteerEducationView(LoginRequiredMixin,View):
             return redirect("forms:forms")
         else:
             messages.error(request, 'اطلاعات وارد شده نادرست می باشد.')
-            return render(request, self.template_name, {'form': form})
+            return render(request, self.template_name, {'form': form })
+
+
 
 
 
