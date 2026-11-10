@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views.generic import TemplateView, View
 from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 from .forms import VolunteerEducationForm
 from .models import VolunteerEducation
@@ -11,7 +12,7 @@ class ListFormView(TemplateView):
     template_name = 'forms/forms.html'
 
 
-class VolunteerEducationView(View):
+class VolunteerEducationView(LoginRequiredMixin,View):
     template_name = 'forms/volunteer_education.html'
 
     def get(self,request):
