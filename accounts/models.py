@@ -64,13 +64,13 @@ class UserModel(AbstractBaseUser , PermissionsMixin):
     telegram_id=models.CharField(max_length=255 , null=True , blank=True , unique=True)
     field_of_study=models.CharField(max_length=255)
     job=models.CharField(max_length=255)
-    type=models.CharField(choices=UserType.choices , default=UserType.normal.value)
+    type=models.CharField(max_length=10,choices=UserType.choices , default=UserType.normal.value)
     contact_source=models.CharField(max_length=255)
     created_at=models.DateTimeField(auto_now_add=True)
     updated_at=models.DateTimeField(auto_now=True)
 
     USERNAME_FIELD="phone_number"
-    REQUIRED_FIELDS= []
+    REQUIRED_FIELDS= ["first_name" , "last_name" , "educational_degree" , "field_of_study" ,"job" , "contact_source"]
 
     objects = CustomUserManager()
 
