@@ -32,16 +32,11 @@ class VolunteerEducation(models.Model):
         return self.user.phone_number
 
 class TeachingLocationType(models.TextChoices):
-    Saraye_Noor="saraye_noor" , "سرای نور"
-    Khaneye_Koodake_Naser_Khosrow="khaneye_koodak_naser_khosrow" , "خانه کودک ناصر خسرو"
-    Markaze_Hooran="markaze_hooran" , "مرکز هوران"
-    Saraye_Yaser = "saraye_yaser", "سرای یاسر"
-    Bimarestane_Imam_Khomeini = "bimarestane_imam_khomeini", "بیمارستان امام خمینی"
-    Bimarestanee_Mofid = "bimarestane_mofid", "بیمارستان مفید"
-    Sarayee_Mehree_Fereshtegan = "sarayee_mehree_fereshtegan", "سرای مهر فرشتگان"
-    Khaneye_Pedari = "khaneye_pedari", "خانه پدری"
-    Markaze_Yavarane_Omid = "markaze_yavarane_omid", "مرکز یاوران امید"
-    Tadrise_Online = "tadrise_online", "تدریس آنلاین"
+    Educational_Center = "saraye_noor", "مرکز آموزشی"
+    Hospital = "bimarestane_imam_khomeini", "بیمارستان"
+    Child_Center = "khaneye_koodak_naser_khosrow", "خانه کودک"
+    Other_Center = "markaze_hooran", "سایر مراکز"
+    Online_Teaching = "tadrise_online", "تدریس آنلاین"
 
 
 class TeachingReportModel(models.Model):
