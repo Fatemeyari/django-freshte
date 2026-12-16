@@ -90,26 +90,6 @@ django-freshteh/
 
 ---
 
-## 🗄️ Database
-
-The project uses **SQLite** as its database engine for development and data storage.
-
----
-
-## 📸 Screenshots
-
-Screenshots of the Freshteh application interface will be added soon.
-
-### 🏠 Home Page
-
-### 🔐 Admin Dashboard
-
-### 👥 Leader Dashboard
-
-### 👤 User Dashboard
-
----
-
 ## 🚀 Getting Started
 
 Follow these steps to run the project locally.
