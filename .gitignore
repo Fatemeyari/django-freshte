@@ -31,7 +31,7 @@ staticfiles/
 .coverage.*
 htmlcov/
 .tox/
-static/images
+static/images/
 # Type Checkers & Linters
 
 .mypy_cache/
