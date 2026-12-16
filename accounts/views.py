@@ -1,6 +1,6 @@
 from django.shortcuts import render , redirect
 from django.urls import reverse_lazy
-from django.views.generic import View, TemplateView
+from django.views.generic import View
 from django.contrib.auth.views import LoginView , LogoutView
 from django.contrib import messages
 from django.core.cache import cache
@@ -101,7 +101,7 @@ class ResendVerifySignUpOTPView(View):
     """
     template_name='accounts/verify_signup.html'
 
-    def get(self , request):
+    def post(self , request):
         phone_number = request.session.get("signup_phone")
         if not phone_number:
             messages.error(request, "ابتدا ثبت نام را انجام دهید.")
@@ -140,7 +140,7 @@ class UserLoginView(LoginView):
         return reverse_lazy('website:home')
 
 
-class ForgotPasswordView(TemplateView):
+class ForgotPasswordView(View):
     """
     Handle forgot password requests and send an OTP to the user's phone number.
     """
@@ -152,6 +152,8 @@ class ForgotPasswordView(TemplateView):
 
     def post(self, request):
         form=ForgotPasswordForm(request.POST)
+        request.session.pop("password_reset_verified", None)
+        request.session.pop("user_phone_number", None)
         if form.is_valid():
             try:
                 user=UserModel.objects.get(phone_number=form.cleaned_data["phone_number"])
@@ -166,6 +168,7 @@ class ForgotPasswordView(TemplateView):
                     send_otp_task.delay(phone_number=phone_number, otp=user_otp)
                 except Exception as e:
                     messages.error(request, 'ارسال کد تایید با خطا مواجه شد.')
+                    return redirect("accounts:forgot-password")
                 user_data={
                     "phone_number":phone_number,
                     "user_otp":user_otp,
@@ -174,23 +177,38 @@ class ForgotPasswordView(TemplateView):
                 messages.success(request, 'کد تایید برای شما ارسال شد.')
                 return redirect("accounts:send-forgot-password-otp")
 
-class SendForgotOTPView(TemplateView):
+class SendForgotOTPView(View):
     """
     Verify the OTP sent to the user for the forgot password
     """
     template_name = 'accounts/send-forgot-password-otp.html'
 
-    def get(self , request):
-        form=VerifySignUpOTPForm()
-        return render(request, self.template_name , {"form":form})
+    def get(self, request):
+        phone_number = request.session.get("user_phone_number")
+
+        if not phone_number:
+            messages.error(request, "ابتدا فرایند بازیابی رمز عبور را انجام دهید.")
+            return redirect("accounts:forgot-password")
+
+        user_data = cache.get(f"forgot_password:{phone_number}")
+
+        if not user_data:
+            messages.error(request, "کد تأیید منقضی شده است.")
+            return redirect("accounts:forgot-password")
+
+        form = VerifySignUpOTPForm()
+        return render(request, self.template_name, {"form": form})
 
     def post(self , request):
         form = VerifySignUpOTPForm(request.POST)
         phone_number=request.session.get("user_phone_number")
+        if not phone_number:
+            messages.error(request, "ابتدا فرایند بازیابی رمز عبور را انجام دهید.")
+            return redirect("accounts:forgot-password")
         user_data=cache.get(f"forgot_password:{phone_number}")
         if not user_data:
             messages.error(request, 'کد تایید منقضی شده است.')
-            return render(request, self.template_name, {"form": form})
+            return redirect("accounts:forgot-password")
         else:
             if form.is_valid():
                 otp=form.cleaned_data["otp"]
@@ -198,31 +216,33 @@ class SendForgotOTPView(TemplateView):
                     form.add_error("otp", 'کد تایید وارد شده نادرست میباشد.')
                     return render(request,self.template_name,{"form": form})
                 else:
+                    request.session["password_reset_verified"] = True
                     cache.delete(f"forgot_password:{phone_number}")
                     return redirect("accounts:change-password")
-        return render(request, self.template_name)
+        return render(request, self.template_name,{"form": form})
 
 class ResendForgotPasswordOTPView(View):
     """
     Generate and resend a new OTP for the forgot password process.
     """
     template_name='accounts/send-forgot-password-otp.html'
-    def get(self , request):
+    def post(self , request):
         form=VerifySignUpOTPForm()
         phone_number=request.session.get("user_phone_number")
         if not phone_number:
             messages.error(request, "مجددا تلاش کنید.")
-            return redirect("accounts:forgot_password")
+            return redirect("accounts:forgot-password")
         else:
             otp=generate_opt()
             user_data=cache.get(f"forgot_password:{phone_number}")
             if not user_data:
                 messages.error(request, 'کد تایید منقضی شده است.')
-                return render(request, self.template_name, {"form": form})
+                return redirect("accounts:forgot-password")
             try:
                 send_otp_task.delay(phone_number=phone_number, otp=otp)
             except Exception as e:
                 messages.error(request, 'ارسال کد تایید با خططا مواجه شد.')
+                return redirect("accounts:send-forgot-password-otp")
 
             user_data["user_otp"] = otp
             cache.set(f"forgot_password:{phone_number}", user_data, timeout=120)
@@ -237,16 +257,34 @@ class ChangePasswordView(View):
     template_name='accounts/change_password.html'
 
     def get(self , request):
-        form=ChangePassword()
-        return render(request, self.template_name , {"form":form})
+        phone_number = request.session.get("user_phone_number")
+
+
+        if not phone_number or not request.session.get("password_reset_verified"):
+            messages.error(request, "ابتدا کد تأیید را وارد کنید.")
+            return redirect("accounts:forgot-password")
+
+        form = ChangePassword()
+        return render(request, self.template_name, {"form": form})
 
     def post(self, request):
         form=ChangePassword(request.POST)
+        phone_number=request.session.get("user_phone_number")
+        password_reset_verified= request.session.get("password_reset_verified")
+        if not phone_number or not password_reset_verified:
+            messages.error(request,"ابتدا کد تایید را وارد کنید")
+            return redirect("accounts:forgot-password")
         if form.is_valid():
-            user_obj = UserModel.objects.get(phone_number=request.session.get("user_phone_number"))
+            try:
+                user_obj = UserModel.objects.get(phone_number=phone_number)
+            except UserModel.DoesNotExist:
+                messages.error(request , "کاربر مورد نظر پیدا نشد.")
+                return redirect("accounts:forgot-password")
             user_obj.set_password(form.cleaned_data["password"])
             user_obj.save()
             messages.success(request, 'رمز عبور با موفقیت تغییر یافت.')
+            request.session.pop("user_phone_number", None)
+            request.session.pop("password_reset_verified", None)
             return redirect("accounts:login")
         else:
             messages.error(request, "مجددا تلاش کنید.")
