@@ -16,14 +16,14 @@
         </div>
 
         <div>
-            <span class="interview-eyebrow">مدیریت داوطلبان</span>
-            <h1>فرم بازخورد مصاحبه</h1>
-            <p>بررسی اطلاعات آموزشی داوطلب و ثبت نتیجه مصاحبه</p>
+            <span class="interview-eyebrow">مدیریت درخواست‌های همکاری</span>
+            <h1>فرم بازخورد ارزیابی</h1>
+            <p>بررسی اطلاعات متقاضی و ثبت نتیجه ارزیابی همکاری</p>
         </div>
     </div>
 
 
-    <!-- اطلاعات ثبت‌نام آموزش داوطلب -->
+    <!-- اطلاعات ثبت‌نام داوطلب -->
     <div class="applicant-info">
 
         <div class="section-header">
@@ -32,8 +32,8 @@
             </div>
 
             <div>
-                <h2>اطلاعات ثبت‌نام آموزش</h2>
-                <p>پاسخ‌هایی که داوطلب در فرم ثبت‌نام آموزش وارد کرده است.</p>
+                <h2>اطلاعات ثبت‌نام متقاضی</h2>
+                <p>پاسخ‌هایی که متقاضی در فرم اعلام آمادگی برای همکاری وارد کرده است.</p>
             </div>
         </div>
 
@@ -68,7 +68,7 @@
 
                 <h3>
                     <i class="fas fa-book-reader"></i>
-                    سوابق و توانمندی آموزشی
+                    سوابق و توانمندی‌ها
                 </h3>
 
                 <div class="applicant-grid">
@@ -96,7 +96,7 @@
                     </div>
 
                     <div class="applicant-field full-width">
-                        <span>زمینه‌های تدریس</span>
+                        <span>مهارت‌ها و زمینه‌های تخصصی</span>
                         <strong>
                             {{ userform.teaching_fields|default:"ثبت نشده" }}
                         </strong>
@@ -112,13 +112,13 @@
 
                 <h3>
                     <i class="fas fa-hands-helping"></i>
-                    زمینه‌های فعالیت
+                    زمینه‌های همکاری
                 </h3>
 
                 <div class="applicant-grid">
 
                     <div class="applicant-field">
-                        <span>تدریس در مراکز</span>
+                        <span>همکاری حضوری</span>
                         <strong>
                             {% if userform.teach_at_centers %}
                                 بله
@@ -129,7 +129,7 @@
                     </div>
 
                     <div class="applicant-field">
-                        <span>تدریس آنلاین</span>
+                        <span>همکاری آنلاین</span>
                         <strong>
                             {% if userform.teach_online %}
                                 بله
@@ -140,7 +140,7 @@
                     </div>
 
                     <div class="applicant-field">
-                        <span>تدریس در بیمارستان</span>
+                        <span>همکاری در زمینه‌های تخصصی</span>
                         <strong>
                             {% if userform.teach_at_hospital %}
                                 بله
@@ -151,7 +151,7 @@
                     </div>
 
                     <div class="applicant-field">
-                        <span>بازی با کودکان بستری</span>
+                        <span>فعالیت‌های تعاملی و گروهی</span>
                         <strong>
                             {% if userform.play_with_children %}
                                 بله
@@ -162,7 +162,7 @@
                     </div>
 
                     <div class="applicant-field">
-                        <span>بازی‌درمانی</span>
+                        <span>سایر زمینه‌های همکاری</span>
                         <strong>
                             {% if userform.play_therapy %}
                                 بله
@@ -182,13 +182,13 @@
 
                 <h3>
                     <i class="fas fa-calendar-alt"></i>
-                    میزان تعهد
+                    مدت همکاری
                 </h3>
 
                 <div class="applicant-grid">
 
                     <div class="applicant-field">
-                        <span>مدت تعهد</span>
+                        <span>مدت همکاری</span>
                         <strong>
                             {% if userform.commitment_months %}
                                 {{ userform.commitment_months }} ماه
@@ -207,7 +207,7 @@
             <div class="applicant-empty">
                 <i class="fas fa-info-circle"></i>
                 <span>
-                    این داوطلب هنوز فرم ثبت‌نام آموزش را تکمیل نکرده است.
+                    این متقاضی هنوز فرم اعلام آمادگی برای همکاری را تکمیل نکرده است.
                 </span>
             </div>
 
@@ -216,7 +216,7 @@
     </div>
 
 
-    <!-- فرم بازخورد مصاحبه -->
+    <!-- فرم بازخورد ارزیابی -->
     <form method="post" class="interview-form">
 
         {% csrf_token %}
@@ -228,29 +228,29 @@
             </div>
 
             <div>
-                <h2>ثبت بازخورد مصاحبه</h2>
-                <p>نتیجه بررسی و ارزیابی داوطلب را ثبت کنید.</p>
+                <h2>ثبت بازخورد ارزیابی</h2>
+                <p>نتیجه بررسی و ارزیابی متقاضی را ثبت کنید.</p>
             </div>
 
         </div>
 
 
-        <!-- زمینه‌های مورد علاقه داوطلب -->
+        <!-- زمینه‌های مورد علاقه متقاضی -->
         <div class="form-section">
 
             <div class="form-section-title">
                 <i class="fas fa-heart"></i>
-                <h3>زمینه‌های مورد علاقه داوطلب</h3>
+                <h3>زمینه‌های مورد علاقه متقاضی</h3>
             </div>
 
             <p class="section-description">
-                زمینه‌هایی را که داوطلب برای فعالیت در آن‌ها مناسب یا علاقه‌مند است مشخص کنید.
+                زمینه‌هایی را که متقاضی برای فعالیت در آن‌ها اعلام آمادگی کرده است مشخص کنید.
             </p>
 
             <div class="feedback-options">
 
                 <div class="feedback-option">
-                    <span>آیا داوطلب به تدریس در مراکز علاقه‌مند است؟</span>
+                    <span>آیا متقاضی به همکاری حضوری علاقه‌مند است؟</span>
 
                     <label>
                         <input type="radio"
@@ -287,7 +287,7 @@
 
 
                 <div class="feedback-option">
-                    <span>آیا داوطلب به تدریس آنلاین علاقه‌مند است؟</span>
+                    <span>آیا متقاضی به همکاری آنلاین علاقه‌مند است؟</span>
 
                     <label>
                         <input type="radio"
@@ -324,7 +324,7 @@
 
 
                 <div class="feedback-option">
-                    <span>آیا داوطلب به تدریس در بیمارستان علاقه‌مند است؟</span>
+                    <span>آیا متقاضی به همکاری در زمینه‌های تخصصی علاقه‌مند است؟</span>
 
                     <label>
                         <input type="radio"
@@ -361,7 +361,7 @@
 
 
                 <div class="feedback-option">
-                    <span>آیا داوطلب به بازی با کودکان علاقه‌مند است؟</span>
+                    <span>آیا متقاضی به فعالیت‌های تعاملی و گروهی علاقه‌مند است؟</span>
 
                     <label>
                         <input type="radio"
@@ -398,7 +398,7 @@
 
 
                 <div class="feedback-option">
-                    <span>آیا داوطلب به بازی‌درمانی علاقه‌مند است؟</span>
+                    <span>آیا متقاضی به سایر زمینه‌های همکاری علاقه‌مند است؟</span>
 
                     <label>
                         <input type="radio"
@@ -449,7 +449,7 @@
             <div class="feedback-options">
 
                 <div class="feedback-option">
-                    <span>آیا داوطلب برای عضویت در تیم آموزش تأیید شده است؟</span>
+                    <span>آیا متقاضی برای همکاری با سامانه فرشته تأیید شده است؟</span>
 
                     <label>
                         <input type="radio"
@@ -486,7 +486,7 @@
 
 
                 <div class="feedback-option">
-                    <span>آیا داوطلب به مشاوره روان‌شناس خیریه نیاز دارد؟</span>
+                    <span>آیا متقاضی به مشاوره روان‌شناس نیاز دارد؟</span>
 
                     <label>
                         <input type="radio"
@@ -531,7 +531,7 @@
 
             <div class="form-section-title">
                 <i class="fas fa-pen"></i>
-                <h3>توضیحات و یادداشت مصاحبه</h3>
+                <h3>توضیحات و یادداشت ارزیابی</h3>
             </div>
 
             <div class="form-field">
@@ -558,13 +558,13 @@
 
             <div class="form-section-title">
                 <i class="fas fa-calendar-day"></i>
-                <h3>تاریخ مصاحبه</h3>
+                <h3>تاریخ ارزیابی</h3>
             </div>
 
             <div class="form-field date-field">
 
                 <label for="{{ form.interview_date.id_for_label }}">
-                    تاریخ مصاحبه
+                    تاریخ ارزیابی
                 </label>
 
                 {{ form.interview_date }}
@@ -594,12 +594,12 @@
             <div class="submit-description">
                 <i class="fas fa-info-circle"></i>
                 <span>
-                    پس از بررسی اطلاعات، نتیجه مصاحبه را ثبت کنید.
+                    پس از بررسی اطلاعات، نتیجه ارزیابی را ثبت کنید.
                 </span>
             </div>
 
             <button type="submit" class="submit-btn">
-                <span>ثبت بازخورد مصاحبه</span>
+                <span>ثبت بازخورد ارزیابی</span>
                 <i class="fas fa-check"></i>
             </button>
 

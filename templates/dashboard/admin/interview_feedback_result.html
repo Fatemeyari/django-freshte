@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}نتایج مصاحبه{% endblock %}
+{% block title %}نتایج ارزیابی همکاری | فرشته{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/dashboard/admin/interview_feedback_detail.css' %}">
@@ -12,7 +12,7 @@
 <section class="feedback-list-page">
 
     <div class="feedback-list-header">
-        <h2>نتایج مصاحبه</h2>
+        <h2>نتایج ارزیابی مصاحبه</h2>
         <p>متقاضی: {{ volunteer.get_fullname }}</p>
     </div>
 
@@ -24,8 +24,8 @@
 
                 <div class="feedback-card-header">
                     <div>
-                        <h3>نتیجه مصاحبه</h3>
-                        <span>مصاحبه‌کننده: {{ feedback.leader.get_fullname }}</span>
+                        <h3>نتیجه ارزیابی</h3>
+                        <span>ارزیابی‌کننده: {{ feedback.leader.get_fullname }}</span>
                     </div>
 
                     <span class="interview-date">
@@ -36,7 +36,7 @@
                 <div class="feedback-card-info">
 
                     <div class="feedback-item">
-                        <span>علاقه‌مند به تدریس در مرکز</span>
+                        <span>علاقه‌مند به همکاری حضوری</span>
                         {% if feedback.interested_in_center_teaching %}
                             <b class="status yes">بله</b>
                         {% else %}
@@ -45,7 +45,7 @@
                     </div>
 
                     <div class="feedback-item">
-                        <span>علاقه‌مند به تدریس آنلاین</span>
+                        <span>علاقه‌مند به همکاری آنلاین</span>
                         {% if feedback.interested_in_online_teaching %}
                             <b class="status yes">بله</b>
                         {% else %}
@@ -54,7 +54,7 @@
                     </div>
 
                     <div class="feedback-item">
-                        <span>علاقه‌مند به تدریس در بیمارستان</span>
+                        <span>علاقه‌مند به همکاری در زمینه‌های تخصصی</span>
                         {% if feedback.interested_in_hospital_teaching %}
                             <b class="status yes">بله</b>
                         {% else %}
@@ -63,7 +63,7 @@
                     </div>
 
                     <div class="feedback-item">
-                        <span>علاقه‌مند به فعالیت‌های بازی‌محور</span>
+                        <span>علاقه‌مند به فعالیت‌های تعاملی و گروهی</span>
                         {% if feedback.interested_in_play_based_activities %}
                             <b class="status yes">بله</b>
                         {% else %}
@@ -72,7 +72,7 @@
                     </div>
 
                     <div class="feedback-item">
-                        <span>علاقه‌مند به بازی‌درمانی</span>
+                        <span>علاقه‌مند به سایر زمینه‌های همکاری</span>
                         {% if feedback.interested_in_play_therapy %}
                             <b class="status yes">بله</b>
                         {% else %}
@@ -90,7 +90,7 @@
                     </div>
 
                     <div class="feedback-item">
-                        <span>نیازمند مشاوره روان‌شناس خیریه</span>
+                        <span>نیازمند مشاوره روان‌شناس</span>
                         {% if feedback.needs_charity_psychologist_consultation %}
                             <b class="status yes">بله</b>
                         {% else %}
@@ -101,7 +101,7 @@
                 </div>
 
                 <div class="feedback-notes">
-                    <h4>توضیحات مصاحبه‌کننده</h4>
+                    <h4>توضیحات ارزیابی‌کننده</h4>
                     <p>{{ feedback.notes|default:"توضیحی ثبت نشده است." }}</p>
                 </div>
 

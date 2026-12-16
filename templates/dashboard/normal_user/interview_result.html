@@ -20,15 +20,15 @@
         <div class="result-header-content">
 
             <span class="result-eyebrow">
-                بخش داوطلبان
+                پنل کاربری فرشته
             </span>
 
             <h1>
-                نتیجهٔ مصاحبه
+                نتیجهٔ ارزیابی همکاری
             </h1>
 
             <p>
-                در این قسمت می‌توانید نتیجه و جزئیات مصاحبهٔ خود را مشاهده کنید.
+                در این قسمت می‌توانید نتیجه و جزئیات ارزیابی درخواست همکاری خود را مشاهده کنید.
             </p>
 
         </div>
@@ -53,7 +53,7 @@
                 </span>
 
                 <h2>
-                    نتیجهٔ مصاحبهٔ شما ثبت شده است.
+                    نتیجهٔ ارزیابی درخواست همکاری شما ثبت شده است.
                 </h2>
 
                 <p>
@@ -76,8 +76,8 @@
                 </div>
 
                 <div>
-                    <h2>اطلاعات مصاحبه</h2>
-                    <p>مشخصات ثبت‌شده برای مصاحبهٔ شما</p>
+                    <h2>اطلاعات ارزیابی</h2>
+                    <p>مشخصات ثبت‌شده برای ارزیابی درخواست شما</p>
                 </div>
 
             </div>
@@ -88,7 +88,7 @@
                 <div class="info-item">
 
                     <span class="info-label">
-                        تاریخ مصاحبه
+                        تاریخ ارزیابی
                     </span>
 
                     <strong>
@@ -101,7 +101,7 @@
                 <div class="info-item">
 
                     <span class="info-label">
-                        مسئول مصاحبه
+                        مسئول ارزیابی
                     </span>
 
                     <strong>
@@ -128,7 +128,7 @@
 
                 <div>
                     <h2>زمینه‌های همکاری</h2>
-                    <p>وضعیت علاقه‌مندی‌های ثبت‌شده در مصاحبه</p>
+                    <p>وضعیت علاقه‌مندی‌های ثبت‌شده در ارزیابی</p>
                 </div>
 
             </div>
@@ -138,7 +138,7 @@
 
                 <div class="result-row">
 
-                    <span>تدریس در مرکز</span>
+                    <span>همکاری حضوری</span>
 
                     {% if feedback.interested_in_center_teaching %}
                         <span class="answer-badge answer-yes">
@@ -157,7 +157,7 @@
 
                 <div class="result-row">
 
-                    <span>تدریس آنلاین</span>
+                    <span>همکاری آنلاین</span>
 
                     {% if feedback.interested_in_online_teaching %}
                         <span class="answer-badge answer-yes">
@@ -176,7 +176,7 @@
 
                 <div class="result-row">
 
-                    <span>تدریس در بیمارستان</span>
+                    <span>همکاری در زمینه‌های تخصصی</span>
 
                     {% if feedback.interested_in_hospital_teaching %}
                         <span class="answer-badge answer-yes">
@@ -195,7 +195,7 @@
 
                 <div class="result-row">
 
-                    <span>فعالیت‌های مبتنی بر بازی</span>
+                    <span>فعالیت‌های تعاملی و گروهی</span>
 
                     {% if feedback.interested_in_play_based_activities %}
                         <span class="answer-badge answer-yes">
@@ -214,7 +214,7 @@
 
                 <div class="result-row">
 
-                    <span>بازی‌درمانی</span>
+                    <span>سایر زمینه‌های همکاری</span>
 
                     {% if feedback.interested_in_play_therapy %}
                         <span class="answer-badge answer-yes">
@@ -264,16 +264,16 @@
                     <div class="evaluation-item-content">
 
                         <span>
-                            وضعیت عضویت در تیم آموزش
+                            وضعیت صلاحیت همکاری
                         </span>
 
                         {% if feedback.is_qualified_for_education_team %}
                             <strong class="evaluation-positive">
-                                واجد شرایط عضویت در تیم آموزش
+                                واجد شرایط همکاری با سامانه فرشته
                             </strong>
                         {% else %}
                             <strong class="evaluation-negative">
-                                در حال حاضر واجد شرایط عضویت در تیم آموزش نیستید
+                                در حال حاضر واجد شرایط همکاری نیستید
                             </strong>
                         {% endif %}
 
@@ -291,7 +291,7 @@
                     <div class="evaluation-item-content">
 
                         <span>
-                            نیاز به مشاورهٔ روان‌شناس خیریه
+                            نیاز به مشاورهٔ روان‌شناس
                         </span>
 
                         {% if feedback.needs_charity_psychologist_consultation %}
@@ -324,8 +324,8 @@
                 </div>
 
                 <div>
-                    <h2>توضیحات و یادداشت مسئول مصاحبه</h2>
-                    <p>توضیحات تکمیلی دربارهٔ نتیجهٔ مصاحبه</p>
+                    <h2>توضیحات و یادداشت مسئول ارزیابی</h2>
+                    <p>توضیحات تکمیلی دربارهٔ نتیجهٔ ارزیابی</p>
                 </div>
 
             </div>
@@ -341,7 +341,7 @@
 
                 <div class="empty-notes">
                     <i class="fas fa-info-circle"></i>
-                    توضیحات تکمیلی برای این مصاحبه ثبت نشده است.
+                    توضیحات تکمیلی برای این ارزیابی ثبت نشده است.
                 </div>
 
             {% endif %}
@@ -364,7 +364,7 @@
             </h2>
 
             <p>
-                نتیجهٔ مصاحبهٔ شما هنوز در سامانه ثبت نشده است.
+                نتیجهٔ ارزیابی درخواست همکاری شما هنوز در سامانه ثبت نشده است.
                 پس از ثبت نتیجه توسط مسئول مربوطه، می‌توانید
                 جزئیات آن را از همین صفحه مشاهده کنید.
             </p>

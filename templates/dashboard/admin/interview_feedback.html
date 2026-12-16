@@ -16,14 +16,14 @@
         </div>
 
         <div>
-            <span class="interview-eyebrow">مدیریت داوطلبان</span>
+            <span class="interview-eyebrow">مدیریت درخواست‌های همکاری</span>
             <h1>فرم بازخورد مصاحبه</h1>
-            <p>بررسی اطلاعات آموزشی داوطلب و ثبت نتیجه مصاحبه</p>
+            <p>بررسی اطلاعات داوطلب و ثبت نتیجه مصاحبه</p>
         </div>
     </div>
 
 
-    <!-- اطلاعات ثبت‌نام آموزش داوطلب -->
+    <!-- اطلاعات ثبت‌نام داوطلب -->
     <div class="applicant-info">
 
         <div class="section-header">
@@ -32,8 +32,8 @@
             </div>
 
             <div>
-                <h2>اطلاعات ثبت‌نام آموزش</h2>
-                <p>پاسخ‌هایی که داوطلب در فرم ثبت‌نام آموزش وارد کرده است.</p>
+                <h2>اطلاعات ثبت‌نام داوطلب</h2>
+                <p>پاسخ‌هایی که داوطلب در فرم اعلام آمادگی برای همکاری وارد کرده است.</p>
             </div>
         </div>
 
@@ -68,7 +68,7 @@
 
                 <h3>
                     <i class="fas fa-book-reader"></i>
-                    سوابق و توانمندی آموزشی
+                    سوابق و توانمندی‌ها
                 </h3>
 
                 <div class="applicant-grid">
@@ -85,7 +85,7 @@
                     </div>
 
                     <div class="applicant-field">
-                        <span>سابقه تدریس</span>
+                        <span>سابقه فعالیت آموزشی</span>
                         <strong>
                             {% if userform.teaching_experience %}
                                 بله
@@ -96,7 +96,7 @@
                     </div>
 
                     <div class="applicant-field full-width">
-                        <span>زمینه‌های تدریس</span>
+                        <span>مهارت‌ها و زمینه‌های تخصصی</span>
                         <strong>
                             {{ userform.teaching_fields|default:"ثبت نشده" }}
                         </strong>
@@ -118,7 +118,7 @@
                 <div class="applicant-grid">
 
                     <div class="applicant-field">
-                        <span>تدریس در مراکز</span>
+                        <span>همکاری حضوری</span>
                         <strong>
                             {% if userform.teach_at_centers %}
                                 بله
@@ -129,7 +129,7 @@
                     </div>
 
                     <div class="applicant-field">
-                        <span>تدریس آنلاین</span>
+                        <span>همکاری آنلاین</span>
                         <strong>
                             {% if userform.teach_online %}
                                 بله
@@ -140,7 +140,7 @@
                     </div>
 
                     <div class="applicant-field">
-                        <span>تدریس در بیمارستان</span>
+                        <span>همکاری در زمینه‌های تخصصی</span>
                         <strong>
                             {% if userform.teach_at_hospital %}
                                 بله
@@ -151,7 +151,7 @@
                     </div>
 
                     <div class="applicant-field">
-                        <span>بازی با کودکان بستری</span>
+                        <span>فعالیت‌های تعاملی و گروهی</span>
                         <strong>
                             {% if userform.play_with_children %}
                                 بله
@@ -162,7 +162,7 @@
                     </div>
 
                     <div class="applicant-field">
-                        <span>بازی‌درمانی</span>
+                        <span>سایر زمینه‌های همکاری</span>
                         <strong>
                             {% if userform.play_therapy %}
                                 بله
@@ -188,7 +188,7 @@
                 <div class="applicant-grid">
 
                     <div class="applicant-field">
-                        <span>مدت تعهد</span>
+                        <span>مدت همکاری</span>
                         <strong>
                             {% if userform.commitment_months %}
                                 {{ userform.commitment_months }} ماه
@@ -207,7 +207,7 @@
             <div class="applicant-empty">
                 <i class="fas fa-info-circle"></i>
                 <span>
-                    این داوطلب هنوز فرم ثبت‌نام آموزش را تکمیل نکرده است.
+                    این داوطلب هنوز فرم اعلام آمادگی برای همکاری را تکمیل نکرده است.
                 </span>
             </div>
 
@@ -244,13 +244,13 @@
             </div>
 
             <p class="section-description">
-                زمینه‌هایی را که داوطلب برای فعالیت در آن‌ها مناسب یا علاقه‌مند است مشخص کنید.
+                زمینه‌هایی را که داوطلب برای همکاری در آن‌ها علاقه‌مند است مشخص کنید.
             </p>
 
             <div class="feedback-options">
 
                 <div class="feedback-option">
-                    <span>آیا داوطلب به تدریس در مراکز علاقه‌مند است؟</span>
+                    <span>آیا داوطلب به همکاری حضوری علاقه‌مند است؟</span>
 
                     <label>
                         <input type="radio"
@@ -287,7 +287,7 @@
 
 
                 <div class="feedback-option">
-                    <span>آیا داوطلب به تدریس آنلاین علاقه‌مند است؟</span>
+                    <span>آیا داوطلب به همکاری آنلاین علاقه‌مند است؟</span>
 
                     <label>
                         <input type="radio"
@@ -324,7 +324,7 @@
 
 
                 <div class="feedback-option">
-                    <span>آیا داوطلب به تدریس در بیمارستان علاقه‌مند است؟</span>
+                    <span>آیا داوطلب به همکاری در زمینه‌های تخصصی علاقه‌مند است؟</span>
 
                     <label>
                         <input type="radio"
@@ -361,7 +361,7 @@
 
 
                 <div class="feedback-option">
-                    <span>آیا داوطلب به بازی با کودکان علاقه‌مند است؟</span>
+                    <span>آیا داوطلب به فعالیت‌های تعاملی و گروهی علاقه‌مند است؟</span>
 
                     <label>
                         <input type="radio"
@@ -398,7 +398,7 @@
 
 
                 <div class="feedback-option">
-                    <span>آیا داوطلب به بازی‌درمانی علاقه‌مند است؟</span>
+                    <span>آیا داوطلب به سایر زمینه‌های همکاری علاقه‌مند است؟</span>
 
                     <label>
                         <input type="radio"

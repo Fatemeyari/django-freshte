@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}
-    پنل ادمین
+    پنل مدیریت | فرشته
 {% endblock %}
 
 {% block extra_css %}
@@ -25,8 +25,8 @@
             </div>
 
             <div class="sidebar-brand-text">
-                <h2>پنل ادمین</h2>
-                <span>مدیریت سامانه</span>
+                <h2>پنل مدیریت</h2>
+                <span>سامانه فرشته</span>
             </div>
 
         </div>
@@ -61,7 +61,7 @@
             <div class="sidebar-group">
 
                 <span class="sidebar-group-title">
-                    مدیریت کاربران
+                    مدیریت درخواست‌ها
                 </span>
 
                 <a href="{% url 'dashboard:admin:user-list' %}"
@@ -69,7 +69,7 @@
 
                     <i class="fa-solid fa-users"></i>
 
-                    <span>مشاهده داوطلبان</span>
+                    <span>مشاهده درخواست‌های همکاری</span>
 
                     <i class="fa-solid fa-chevron-left sidebar-arrow"></i>
 
@@ -81,7 +81,7 @@
             <div class="sidebar-group">
 
                 <span class="sidebar-group-title">
-                    امنیت
+                    امنیت حساب
                 </span>
 
                 <a href="{% url 'dashboard:admin:security-edit' %}"
@@ -109,7 +109,7 @@
 
                     <i class="fa-solid fa-user-pen"></i>
 
-                    <span>اطلاعات فردی</span>
+                    <span>ویرایش اطلاعات فردی</span>
 
                     <i class="fa-solid fa-chevron-left sidebar-arrow"></i>
 
@@ -128,9 +128,9 @@
 
             <div class="sidebar-footer-text">
 
-                <strong>پنل مدیریت سامانه</strong>
+                <strong>پنل مدیریت فرشته</strong>
 
-                <span>مدیریت داوطلبان و اطلاعات حساب</span>
+                <span>مدیریت درخواست‌ها و اطلاعات حساب</span>
 
             </div>
 
@@ -146,7 +146,7 @@
 
             <div class="topbar-breadcrumb">
 
-                <span>پنل ادمین</span>
+                <span>پنل مدیریت</span>
 
                 <i class="fa-solid fa-chevron-left"></i>
 
@@ -187,12 +187,12 @@
                 <div class="welcome-content">
 
                     <span class="welcome-eyebrow">
-                        پنل اختصاصی ادمین
+                        پنل اختصاصی مدیریت
                     </span>
 
                     <h1>
 
-                        خوش اومدی،
+                        خوش آمدید،
 
                         {% if request.user.first_name %}
                             {{ request.user.first_name }}
@@ -205,9 +205,9 @@
                     </h1>
 
                     <p>
-                        از اینجا می‌تونی به بخش‌های مدیریتی سامانه
-                        دسترسی داشته باشی، داوطلبان رو
-                        مدیریت کنی و اطلاعات حساب کاربری خودت رو ببینی.
+                        از این بخش می‌توانید به امکانات مدیریتی سامانه
+                        دسترسی داشته باشید، درخواست‌های همکاری را مشاهده
+                        و اطلاعات حساب کاربری خود را مدیریت کنید.
                     </p>
 
                 </div>
@@ -233,10 +233,10 @@
 
                     <div>
 
-                        <h2>مدیریت داوطلبان</h2>
+                        <h2>مدیریت درخواست‌های همکاری</h2>
 
                         <p>
-                            دسترسی به فهرست داوطلبان سامانه
+                            دسترسی به فهرست ثبت‌نام‌کنندگان و بررسی اطلاعات آن‌ها
                         </p>
 
                     </div>
@@ -259,7 +259,7 @@
                         <h2>اطلاعات حساب کاربری</h2>
 
                         <p>
-                            اطلاعات پایه حساب کاربری شما
+                            مشخصات و اطلاعات پایه حساب مدیریتی شما
                         </p>
 
                     </div>
@@ -343,11 +343,11 @@
             <!-- Footer -->
             <footer class="dashboard-footer">
 
-                <span>پنل ادمین</span>
+                <span>فرشته</span>
 
                 <span class="footer-separator"></span>
 
-                <span>مدیریت سامانه</span>
+                <span>سامانه مدیریت و پشتیبانی مؤسسات خیریه</span>
 
             </footer>
 
